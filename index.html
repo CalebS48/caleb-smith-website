@@ -1,33 +1,43 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Engineering Portfolio of Caleb Smith - Mechanical Engineering Student at UCF and Event Production Technician. Specializing in systems integration, robotics, and design.">
+    <meta name="description"
+        content="Engineering Portfolio of Caleb Smith - Mechanical Engineering Student at UCF and Event Production Technician. Specializing in systems integration, robotics, and design.">
     <meta name="author" content="Caleb Smith">
-    
-        <meta property="og:title" content="Caleb Smith - Engineering Portfolio">
-    <meta property="og:description" content="Mechanical Engineering Student at UCF. View my projects in autonomous robotics, systems design, and event production.">
-    <meta property="og:image" content="https://res.cloudinary.com/dffo9kuhp/image/upload/v1787848199/CS_Headshot_Square_whljrx.jpg">
-    <meta property="og:url" content="https://calebsmith.engineering">     <meta property="og:type" content="website">
+
+    <meta property="og:title" content="Caleb Smith - Engineering Portfolio">
+    <meta property="og:description"
+        content="Mechanical Engineering Student at UCF. View my projects in autonomous robotics, systems design, and event production.">
+    <meta property="og:image"
+        content="https://res.cloudinary.com/dffo9kuhp/image/upload/v1787848199/CS_Headshot_Square_whljrx.jpg">
+    <meta property="og:url" content="https://calebsmith.engineering">
+    <meta property="og:type" content="website">
 
     <title>Caleb Smith - Engineering Portfolio</title>
-    
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2210%22 fill=%22%23000000%22/><text x=%2250%22 y=%2270%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22%23FFC904%22>CS</text></svg>">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2210%22 fill=%22%23000000%22/><text x=%2250%22 y=%2270%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22%23FFC904%22>CS</text></svg>">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         :root {
             /* UCF Colors */
             --ucf-gold: #FFC904;
+            --ucf-gold-ink: #92400E;
+            /* High-contrast amber-brown (>= 6.5:1 on white) */
             --ucf-black: #000000;
             --paper-bg: #ffffff;
-            --grid-minor: rgba(0, 0, 0, 0.04);
-            --grid-major: rgba(0, 0, 0, 0.1);
+            --grid-minor: rgba(0, 0, 0, 0.035);
+            --grid-major: rgba(0, 0, 0, 0.08);
         }
 
         /* Smooth scrolling offset for fixed header */
@@ -38,15 +48,37 @@
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--paper-bg);
-            color: #1f2937;
+            color: #111827;
             /* Engineering Pad Double Grid - Global */
-            background-image: 
+            background-image:
                 linear-gradient(var(--grid-minor) 1px, transparent 1px),
                 linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px),
                 linear-gradient(var(--grid-major) 1px, transparent 1px),
                 linear-gradient(90deg, var(--grid-major) 1px, transparent 1px);
             background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
             background-position: center top;
+        }
+
+        /* Accessible Keyboard Focus Rings */
+        a:focus-visible,
+        button:focus-visible,
+        [role="button"]:focus-visible {
+            outline: 3px solid #000000;
+            outline-offset: 2px;
+            box-shadow: 0 0 0 5px rgba(255, 201, 4, 0.85);
+        }
+
+        /* Respect Reduced Motion Preferences */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
 
         /* Monospace font for technical details */
@@ -62,13 +94,28 @@
             pointer-events: none;
             z-index: 0;
         }
-        .schematic-crosshair::before, .schematic-crosshair::after {
+
+        .schematic-crosshair::before,
+        .schematic-crosshair::after {
             content: '';
             position: absolute;
-            background-color: #cbd5e1; /* Light gray */
+            background-color: #cbd5e1;
+            /* Light gray */
         }
-        .schematic-crosshair::before { width: 100%; height: 1px; top: 50%; left: 0; }
-        .schematic-crosshair::after { width: 1px; height: 100%; left: 50%; top: 0; }
+
+        .schematic-crosshair::before {
+            width: 100%;
+            height: 1px;
+            top: 50%;
+            left: 0;
+        }
+
+        .schematic-crosshair::after {
+            width: 1px;
+            height: 100%;
+            left: 50%;
+            top: 0;
+        }
 
         /* Marker Highlighter Effect */
         .highlight-marker {
@@ -81,37 +128,42 @@
 
         /* Cards need to be solid enough to read text over the grid */
         .glass-effect {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid #d1d5db;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.05);
             transition: all 0.3s ease;
         }
-        
+
         .glass-effect:hover {
-            border-color: var(--ucf-gold);
+            border-color: #000000;
             transform: translateY(-4px);
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
         }
-        
+
         .accent-bg {
             background-color: var(--ucf-gold);
             color: var(--ucf-black);
-            box-shadow: 4px 4px 0px var(--ucf-black); /* Brutalist/Technical Shadow */
+            box-shadow: 4px 4px 0px var(--ucf-black);
+            /* Brutalist/Technical Shadow */
             transition: all 0.2s;
         }
+
+        .accent-bg:hover {
+            background-color: #ffd633;
+        }
+
         .accent-bg:active {
             transform: translate(2px, 2px);
             box-shadow: 2px 2px 0px var(--ucf-black);
         }
-        
+
         .section-heading {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            font-size: 1.75rem; 
+            width: 100%;
+            font-size: 1.75rem;
             font-weight: 800;
-            color: #111827; 
+            color: #111827;
             margin-bottom: 2rem;
             position: relative;
         }
@@ -122,17 +174,27 @@
             flex-grow: 1;
             height: 1px;
             background-color: #000;
+            height: 2px;
+            background-color: #111827;
             margin-left: 1rem;
-            opacity: 0.2;
+            opacity: 0.25;
+            opacity: 0.85;
         }
+
         .section-heading::before {
             content: '//';
-            color: var(--ucf-gold);
-            margin-right: 0.5rem;
+            background-color: var(--ucf-gold);
+            color: #000000;
+            border: 1.5px solid #000000;
+            border-radius: 3px;
+            padding: 0.05rem 0.45rem;
+            margin-right: 0.65rem;
+            font-size: 1.05rem;
+            line-height: 1.3;
             font-family: 'JetBrains Mono', monospace;
             letter-spacing: -2px;
         }
-        
+
         .scroll-animation {
             opacity: 0;
             transform: translateY(30px);
@@ -143,14 +205,15 @@
             opacity: 1;
             transform: translateY(0);
         }
-        
+
         .tech-tag {
             background-color: #f3f4f6;
-            color: #1f2937;
-            border: 1px solid #d1d5db;
+            color: #111827;
+            border: 1px solid #9ca3af;
             font-size: 0.75rem;
             padding: 0.25rem 0.75rem;
-            border-radius: 4px; /* More square/technical */
+            border-radius: 4px;
+            /* More square/technical */
             font-weight: 600;
             font-family: 'JetBrains Mono', monospace;
         }
@@ -162,8 +225,9 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(5px);
+            background-color: rgba(17, 24, 39, 0.35);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -172,21 +236,36 @@
             transition: opacity 0.3s ease-in-out;
             pointer-events: none;
         }
+
         .modal-overlay.visible {
             opacity: 1;
             pointer-events: auto;
         }
+
         .modal-content {
-            background-color: #ffffff; 
-            border: 1px solid #e5e7eb;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            background-color: #ffffff;
+            border: 2px solid #000000;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
             transform: scale(0.95);
             transition: transform 0.3s ease-in-out;
         }
+
         .modal-overlay.visible .modal-content {
             transform: scale(1);
         }
-        
+
+        .modal-content.gallery-focus {
+            width: 94vw;
+            max-width: 72rem;
+            padding: 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .modal-content.gallery-focus {
+                padding: 1.75rem;
+            }
+        }
+
         /* Slider Styles */
         .slider-container {
             position: relative;
@@ -196,430 +275,1188 @@
             border-radius: 0.5rem;
             background-color: #000;
         }
-        .slider-track { display: flex; height: 100%; transition: transform 0.3s ease-in-out; }
-        .slider-item { flex-shrink: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; }
-        .slider-item video, .slider-item img { width: 100%; height: 100%; object-fit: contain; }
+
+        .slider-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .slider-item {
+            flex-shrink: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slider-item video,
+        .slider-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
         .slider-btn {
-            position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
-            background: white; color: black; border-radius: 50%; padding: 0.5rem;
-            cursor: pointer; transition: background 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            background: white;
+            color: black;
+            border-radius: 50%;
+            padding: 0.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
         }
-        .slider-btn:hover { background: var(--ucf-gold); }
-        .slider-btn.prev { left: 1rem; }
-        .slider-btn.next { right: 1rem; }
+
+        .slider-btn:hover {
+            background: var(--ucf-gold);
+        }
+
+        .slider-btn.prev {
+            left: 1rem;
+        }
+
+        .slider-btn.next {
+            right: 1rem;
+        }
+
         .slider-dots {
-            position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%);
-            display: flex; gap: 0.5rem; z-index: 10;
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
         }
+
         .slider-dot {
-            width: 0.75rem; height: 0.75rem; border-radius: 50%;
-            background: rgba(255, 255, 255, 0.5); cursor: pointer; transition: background 0.2s;
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background 0.2s;
         }
-        .slider-dot.active { background: var(--ucf-gold); border: 2px solid white; }
+
+        .slider-dot.active {
+            background: var(--ucf-gold);
+            border: 2px solid white;
+        }
+
+        /* Before / After Wipe Comparison Slide */
+        .compare-stage {
+            container-type: size;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 0.5rem 2.75rem;
+            box-sizing: border-box;
+        }
+
+        @media (min-width: 640px) {
+            .compare-stage {
+                padding: 0.75rem 3.75rem 2.75rem;
+            }
+        }
+
+        .compare-frame {
+            position: relative;
+            width: min(100cqw, calc(100cqh * 4 / 3));
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border-radius: 0.375rem;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background-color: #111827;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        .compare-frame img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .compare-before {
+            clip-path: inset(0 50% 0 0);
+            z-index: 2;
+        }
+
+        .compare-divider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            transform: translateX(-50%);
+            background-color: var(--ucf-gold);
+            box-shadow: 0 0 0 1px #000000, 0 2px 10px rgba(0, 0, 0, 0.65);
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .compare-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 9999px;
+            background-color: var(--ucf-gold);
+            color: #000000;
+            border: 2px solid #000000;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .compare-range {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            opacity: 0;
+            cursor: ew-resize;
+            z-index: 6;
+        }
+
+        .compare-frame:focus-within {
+            outline: 3px solid var(--ucf-gold);
+            outline-offset: 2px;
+        }
+
+        .compare-label {
+            position: absolute;
+            top: 0.75rem;
+            z-index: 5;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.55rem;
+            border-radius: 0.25rem;
+            pointer-events: none;
+        }
+
+        .compare-label.before {
+            left: 0.75rem;
+            background-color: rgba(0, 0, 0, 0.85);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .compare-label.after {
+            right: 0.75rem;
+            background-color: var(--ucf-gold);
+            color: #000000;
+            border: 1px solid #000000;
+        }
+
+        /* Tab Navigation & Panels */
+        .nav-tab {
+            position: relative;
+            padding-bottom: 0.25rem;
+            border-bottom: 3px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .nav-tab.active {
+            color: #000000;
+            border-bottom-color: var(--ucf-gold);
+        }
+
+        .mobile-nav-tab.active {
+            color: #000000;
+            background-color: rgba(255, 201, 4, 0.3);
+            border-left: 4px solid #000000;
+            padding-left: 0.75rem;
+        }
+
+        @keyframes tabFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tab-panel.active {
+            animation: tabFadeIn 0.22s ease-out;
+        }
+
+        /* Smooth Experience Card Collapse / Expand */
+        .experience-card {
+            padding: 1.5rem;
+            transition: padding 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.22s ease,
+                box-shadow 0.22s ease,
+                border-color 0.22s ease;
+        }
+
+        .experience-item.is-collapsed .experience-card {
+            padding-top: 0.875rem;
+            padding-bottom: 0.875rem;
+        }
+
+        .experience-toggle {
+            top: 1.25rem;
+            transition: top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.2s ease,
+                background-color 0.2s ease,
+                opacity 0.26s ease;
+        }
+
+        .experience-item.is-collapsed .experience-toggle {
+            top: 0.8rem;
+            opacity: 0.78;
+        }
+
+        .experience-details {
+            display: grid;
+            grid-template-rows: 1fr;
+            opacity: 1;
+            margin-top: 0.5rem;
+            transition: grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.26s ease,
+                margin-top 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .experience-details-inner {
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .experience-item.is-collapsed .experience-details {
+            grid-template-rows: 0fr;
+            opacity: 0;
+            margin-top: 0;
+            pointer-events: none;
+        }
+
+        .gallery-hint {
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+
+        .experience-item.is-collapsed .gallery-hint {
+            opacity: 0;
+            transform: scale(0.92);
+            pointer-events: none;
+        }
     </style>
 </head>
 
-<body class="antialiased leading-relaxed">
-    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-gray-200">
-        <nav class="w-full px-6 py-4 flex justify-between items-center">
-            <a href="#" class="relative block group" aria-label="Home">
-                <div class="absolute inset-0 bg-black translate-x-1 translate-y-1 transition-transform group-hover:translate-x-1.5 group-hover:translate-y-1.5"></div>
-                <div class="relative bg-yellow-400 border-2 border-black px-3 py-1 transition-transform group-hover:-translate-y-0.5 group-hover:-translate-x-0.5">
+<body class="antialiased leading-relaxed min-h-screen flex flex-col">
+    <a href="#main-content"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:bg-black focus:text-yellow-400 focus:px-4 focus:py-2 focus:font-bold focus:rounded focus:border-2 focus:border-yellow-400">
+        Skip to main content
+    </a>
+
+    <header id="header"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-gray-300">
+        <nav class="w-full px-6 py-4 flex justify-between items-center" aria-label="Primary Navigation">
+            <a href="#about" data-tab-target="about" class="relative block group" aria-label="Caleb Smith Home">
+                <div
+                    class="absolute inset-0 bg-black translate-x-1 translate-y-1 transition-transform group-hover:translate-x-1.5 group-hover:translate-y-1.5">
+                </div>
+                <div
+                    class="relative bg-yellow-400 border-2 border-black px-3 py-1 transition-transform group-hover:-translate-y-0.5 group-hover:-translate-x-0.5">
                     <span class="text-2xl font-black text-black tracking-tight">CS</span>
                 </div>
             </a>
-            
-            <div id="desktop-nav" class="hidden md:flex items-center space-x-8 font-bold text-sm uppercase tracking-wide">
-                <a href="#about" class="nav-link text-gray-900 hover:text-yellow-500 transition-colors">About</a>
-                <a href="#gallery" class="nav-link text-gray-900 hover:text-yellow-500 transition-colors">Gallery</a>
-                <a href="#experience" class="nav-link text-gray-900 hover:text-yellow-500 transition-colors">Experience</a>
-                <a href="#resume" class="nav-link text-gray-900 hover:text-yellow-500 transition-colors">Resume</a>
+
+            <div id="desktop-nav" role="tablist" aria-label="Site Sections"
+                class="hidden md:flex items-center space-x-8 font-bold text-sm uppercase tracking-wide">
+                <button type="button" role="tab" aria-selected="true" aria-controls="tab-about" data-tab-target="about"
+                    class="nav-tab active text-black hover:text-black cursor-pointer uppercase">About</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="tab-projects"
+                    data-tab-target="projects"
+                    class="nav-tab text-gray-700 hover:text-black cursor-pointer uppercase">Projects</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="tab-experience"
+                    data-tab-target="experience"
+                    class="nav-tab text-gray-700 hover:text-black cursor-pointer uppercase">Experience</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="tab-resume"
+                    data-tab-target="resume"
+                    class="nav-tab text-gray-700 hover:text-black cursor-pointer uppercase">Resume</button>
             </div>
-            
-            <button id="mobile-menu-btn" class="md:hidden focus:outline-none text-black" aria-label="Toggle Menu">
+
+            <button id="mobile-menu-btn" type="button" class="md:hidden text-black p-1 rounded" aria-label="Toggle Menu"
+                aria-expanded="false" aria-controls="mobile-menu">
                 <i id="mobile-menu-icon" data-lucide="menu" class="w-6 h-6"></i>
             </button>
         </nav>
-        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 bg-white border-b border-gray-200">
-            <a href="#about" class="nav-link block py-2 text-gray-900 font-bold uppercase">About</a>
-            <a href="#gallery" class="nav-link block py-2 text-gray-900 font-bold uppercase">Gallery</a>
-            <a href="#experience" class="nav-link block py-2 text-gray-900 font-bold uppercase">Experience</a>
-            <a href="#resume" class="nav-link block py-2 text-gray-900 font-bold uppercase">Resume</a>
+        <div id="mobile-menu" role="tablist" aria-label="Mobile Site Sections"
+            class="hidden md:hidden px-6 pb-4 bg-white border-b border-gray-300 space-y-1">
+            <button type="button" role="tab" aria-selected="true" aria-controls="tab-about" data-tab-target="about"
+                class="mobile-nav-tab active block w-full text-left py-2 text-black font-bold uppercase">About</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="tab-projects"
+                data-tab-target="projects"
+                class="mobile-nav-tab block w-full text-left py-2 text-gray-700 font-bold uppercase">Projects</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="tab-experience"
+                data-tab-target="experience"
+                class="mobile-nav-tab block w-full text-left py-2 text-gray-700 font-bold uppercase">Experience</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="tab-resume" data-tab-target="resume"
+                class="mobile-nav-tab block w-full text-left py-2 text-gray-700 font-bold uppercase">Resume</button>
         </div>
     </header>
 
-    <main class="container mx-auto px-6 lg:px-20 pt-24 md:pt-32 relative">
+    <main id="main-content" tabindex="-1" class="container mx-auto px-6 lg:px-20 pt-24 md:pt-28 pb-16 relative flex-1">
 
-        <div class="fixed top-32 left-10 w-px h-full bg-gray-300 hidden xl:block pointer-events-none opacity-50" style="border-left: 1px dashed #ccc;"></div>
-        <div class="fixed top-32 right-10 w-px h-full bg-gray-300 hidden xl:block pointer-events-none opacity-50" style="border-left: 1px dashed #ccc;"></div>
+        <div class="fixed top-32 left-10 w-px h-full bg-gray-300 hidden xl:block pointer-events-none opacity-50"
+            style="border-left: 1px dashed #ccc;"></div>
+        <div class="fixed top-32 right-10 w-px h-full bg-gray-300 hidden xl:block pointer-events-none opacity-50"
+            style="border-left: 1px dashed #ccc;"></div>
 
-        <section id="hero" class="min-h-[70vh] flex flex-col justify-center scroll-animation relative">
-            <div class="schematic-crosshair top-0 left-0"></div>
-            <div class="schematic-crosshair bottom-0 right-0"></div>
-            
-            <div class="hero-content relative z-10 p-8 border-l-4 border-yellow-400 bg-white/50 backdrop-blur-sm">
-                <p class="text-lg font-bold text-gray-800 mb-2 font-mono">
-                    <span class="text-yellow-500">01.</span> INTRODUCTION
-                </p>
-                <h1 class="text-5xl md:text-8xl font-black text-gray-900 tracking-tight">CALEB SMITH<span class="text-yellow-500">.</span></h1>
-                
-                <p class="mt-8 max-w-3xl text-gray-700 font-medium text-2xl md:text-3xl leading-relaxed">
-                    - Mechanical Engineering Student at <strong>UCF</strong> (Class of Spring '28). <br>
-                    - Senior Event Production Technician at UCF. <br>
-                    - President of UCF ASME. <br>
-                </p>
-                <div class="mt-8 flex gap-4">
-                    <a href="#gallery" class="accent-bg font-bold py-3 px-8 rounded border-2 border-black text-lg">
-                        View Projects
+        <!-- TAB 1: ABOUT (DEFAULT LANDING PAGE) -->
+        <div id="tab-about" role="tabpanel" data-tab-panel="about" class="tab-panel active">
+            <section id="about" class="py-6 md:py-10 relative space-y-12">
+                <div class="schematic-crosshair top-0 left-0"></div>
+                <div class="schematic-crosshair bottom-0 right-0"></div>
+
+                <!-- Hero Header + Integrated Photo Spec Card -->
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    <div
+                        class="lg:col-span-7 xl:col-span-8 p-6 md:p-8 border-l-4 border-l-yellow-400 bg-white border border-gray-300 shadow-sm">
+                        <p class="text-sm md:text-base font-bold text-gray-900 mb-2 font-mono">
+                            <span
+                                class="bg-yellow-400 text-black px-1.5 py-0.5 border border-black mr-1.5">01.</span>INTRODUCTION
+                        </p>
+                        <h1 class="text-4xl sm:text-5xl md:text-7xl font-black text-gray-900 tracking-tight">CALEB
+                            SMITH<span class="text-amber-700">.</span></h1>
+
+                        <ul class="mt-5 space-y-2 text-gray-800 font-medium text-lg md:text-xl leading-snug">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-amber-800 font-mono font-bold mt-0.5" aria-hidden="true">&gt;</span>
+                                <span>Mechanical Engineering Student at <strong>UCF</strong> (Class of Spring
+                                    '28)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-amber-800 font-mono font-bold mt-0.5" aria-hidden="true">&gt;</span>
+                                <span>Senior Event Production Technician at UCF Student Union</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-amber-800 font-mono font-bold mt-0.5" aria-hidden="true">&gt;</span>
+                                <span>President of UCF ASME</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-7 flex flex-wrap gap-3">
+                            <button type="button" data-tab-target="projects"
+                                class="accent-bg font-bold py-2.5 px-6 rounded border-2 border-black text-base cursor-pointer">
+                                View Projects
+                            </button>
+                            <button type="button" data-tab-target="experience"
+                                class="bg-white hover:bg-gray-100 text-black font-bold py-2.5 px-6 rounded border-2 border-black text-base transition-colors cursor-pointer">
+                                Experience
+                            </button>
+                            <button type="button" data-tab-target="resume"
+                                class="bg-white hover:bg-gray-100 text-black font-bold py-2.5 px-6 rounded border-2 border-black text-base transition-colors cursor-pointer">
+                                Resume
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Engineered Spec-Card Portrait Display -->
+                    <div class="lg:col-span-5 xl:col-span-4 flex justify-center lg:justify-end">
+                        <div
+                            class="w-full max-w-xs sm:max-w-sm bg-white border-2 border-black shadow-[6px_6px_0px_#000000] group overflow-hidden">
+                            <div
+                                class="bg-black text-white px-4 py-2 flex items-center justify-between font-mono text-xs tracking-wider">
+                                <span>FIG. 01 // PROFILE</span>
+                                <span class="flex items-center gap-1.5 text-yellow-400 font-bold">
+                                    <span class="w-2 h-2 bg-yellow-400 rounded-full inline-block"
+                                        aria-hidden="true"></span>
+                                    UCF '28
+                                </span>
+                            </div>
+                            <div class="aspect-square overflow-hidden bg-gray-100 border-b-2 border-black">
+                                <img loading="lazy"
+                                    src="https://res.cloudinary.com/dffo9kuhp/image/upload/v1787848199/CS_Headshot_Square_whljrx.jpg"
+                                    alt="Headshot portrait of Caleb Smith"
+                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                    style="object-position: top;">
+                            </div>
+                            <div class="bg-amber-50 px-4 py-3 font-mono text-xs grid grid-cols-2 gap-3">
+                                <div>
+                                    <span class="block text-gray-700 uppercase text-xs font-semibold">Focus</span>
+                                    <span class="font-bold text-gray-900">AV &amp; Themed Ent.</span>
+                                </div>
+                                <div>
+                                    <span class="block text-gray-700 uppercase text-xs font-semibold">Location</span>
+                                    <span class="font-bold text-gray-900">Orlando, FL</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standalone About Me Narrative Block -->
+                <div class="relative z-10">
+                    <h2 class="section-heading">About Me</h2>
+                    <div class="bg-white p-6 md:p-10 border border-gray-300 shadow-sm relative">
+                        <div class="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-black"
+                            aria-hidden="true"></div>
+                        <div class="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-black"
+                            aria-hidden="true"></div>
+
+                        <p
+                            class="text-lg md:text-xl text-gray-900 font-medium leading-relaxed border-b border-gray-200 pb-6">
+                            Hello! I'm Caleb. My journey into engineering started with a childhood fascination for how
+                            things work, which has evolved into a dedicated pursuit of building elegant and efficient
+                            mechanical systems, with specific interests in <span
+                                class="highlight-marker font-semibold text-black">Audio-Visual systems</span> and the
+                            <span class="highlight-marker font-semibold text-black">themed entertainment
+                                industry</span>.
+                        </p>
+
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 text-gray-800 text-base md:text-lg leading-relaxed">
+                            <div>
+                                <p class="font-mono text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">01
+                                    // UCF Student Union AV</p>
+                                <p>
+                                    At UCF, I serve as the <strong>Senior Event Production Technician</strong> for the
+                                    Student Union’s Audio Visual department. We manage all AV systems within the
+                                    facility, ensuring both student-led and professional events function seamlessly. In
+                                    this role, I have taken on the <u>highest student leadership position</u>, acting as
+                                    the primary technical authority and mentor for the entire staff. My responsibilities
+                                    extend beyond high-level troubleshooting to include team operations and workforce
+                                    management, where I develop staff schedules to ensure comprehensive technical
+                                    coverage for every event.
+                                </p>
+                            </div>
+                            <div>
+                                <p class="font-mono text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">02 //
+                                    UCF ASME Leadership</p>
+                                <p>
+                                    In addition to my technical role, I serve as the President for <strong>UCF's ASME
+                                        chapter</strong>. Managing these complex systems and large teams has taught me
+                                    that technical expertise is most effective when paired with clear communication and
+                                    a proactive approach to problem-solving.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standalone Technical Arsenal -->
+                <div class="relative z-10">
+                    <h2 class="section-heading">Technical Arsenal</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white border border-gray-300 p-6 shadow-sm border-t-4 border-t-yellow-400">
+                            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-gray-700 mb-3">CAD
+                                &amp; Fabrication</h3>
+                            <ul class="space-y-2 font-medium text-gray-900">
+                                <li class="flex items-center"><span
+                                        class="w-2 h-2 bg-yellow-400 border border-black mr-2.5 rounded-full"
+                                        aria-hidden="true"></span>SolidWorks</li>
+                                <li class="flex items-center"><span
+                                        class="w-2 h-2 bg-yellow-400 border border-black mr-2.5 rounded-full"
+                                        aria-hidden="true"></span>Autodesk Fusion</li>
+                                <li class="flex items-center"><span
+                                        class="w-2 h-2 bg-yellow-400 border border-black mr-2.5 rounded-full"
+                                        aria-hidden="true"></span>FDM 3D Printing</li>
+                                <li class="flex items-center"><span
+                                        class="w-2 h-2 bg-yellow-400 border border-black mr-2.5 rounded-full"
+                                        aria-hidden="true"></span>Woodworking</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white border border-gray-300 p-6 shadow-sm border-t-4 border-t-black">
+                            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-gray-700 mb-3">Code
+                                &amp; Embedded</h3>
+                            <ul class="space-y-2 font-medium text-gray-900">
+                                <li class="flex items-center"><span class="w-2 h-2 bg-black mr-2.5 rounded-full"
+                                        aria-hidden="true"></span>C</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-black mr-2.5 rounded-full"
+                                        aria-hidden="true"></span>Python</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-black mr-2.5 rounded-full"
+                                        aria-hidden="true"></span>Raspberry Pi</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white border border-gray-300 p-6 shadow-sm border-t-4 border-t-amber-700">
+                            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-gray-700 mb-3">AV &amp;
+                                Electronics</h3>
+                            <ul class="space-y-2 font-medium text-gray-900">
+                                <li class="flex items-center"><span class="w-2 h-2 bg-amber-700 mr-2.5 rounded-full"
+                                        aria-hidden="true"></span>Signal Flow</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-amber-700 mr-2.5 rounded-full"
+                                        aria-hidden="true"></span>Electronics</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-amber-700 mr-2.5 rounded-full"
+                                        aria-hidden="true"></span>Wiring</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-amber-700 mr-2.5 rounded-full"
+                                        aria-hidden="true"></span>Soldering</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white border border-gray-300 p-6 shadow-sm border-t-4 border-t-gray-700">
+                            <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-gray-700 mb-3">Design
+                                &amp; Software</h3>
+                            <ul class="space-y-2 font-medium text-gray-900">
+                                <li class="flex items-center"><span class="w-2 h-2 bg-gray-700 mr-2.5 rounded-full"
+                                        aria-hidden="true"></span>Photoshop</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-gray-700 mr-2.5 rounded-full"
+                                        aria-hidden="true"></span>Graphic Design</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-gray-700 mr-2.5 rounded-full"
+                                        aria-hidden="true"></span>Microsoft Office 365</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 2: PROJECTS -->
+        <div id="tab-projects" role="tabpanel" data-tab-panel="projects" class="tab-panel hidden">
+            <section id="gallery" class="py-8">
+                <h2 class="section-heading">Project Gallery</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div role="button" tabindex="0" aria-label="Open details for Great Navel Orange Race"
+                        class="glass-effect p-8 flex flex-col justify-between cursor-pointer project-card relative overflow-hidden group"
+                        data-project-id="orange-race">
+                        <div
+                            class="absolute top-0 right-0 bg-yellow-400 text-black font-bold text-xs px-2 py-1 font-mono border-l border-b border-black">
+                            01</div>
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <i data-lucide="ship" class="w-10 h-10 text-black" aria-hidden="true"></i>
+                                <span class="font-mono text-xs font-bold text-gray-700">UCF // ENG</span>
+                            </div>
+                            <h3
+                                class="text-2xl font-black text-gray-900 mb-2 group-hover:underline decoration-yellow-400 decoration-4 underline-offset-4">
+                                Great Navel Orange Race</h3>
+                            <p class="text-gray-700">
+                                Custom RC boat fabrication with SolidWorks hull design and fluid analysis simulations
+                                for stability.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-6">
+                            <span class="tech-tag">SolidWorks</span>
+                            <span class="tech-tag">Fluid Dynamics</span>
+                        </div>
+                    </div>
+                    <div role="button" tabindex="0" aria-label="Open details for Autonomous RC Launcher"
+                        class="glass-effect p-8 flex flex-col justify-between cursor-pointer project-card relative overflow-hidden group"
+                        data-project-id="rc-car-launcher">
+                        <div class="absolute top-0 right-0 bg-black text-white font-bold text-xs px-2 py-1 font-mono">02
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <i data-lucide="cpu" class="w-10 h-10 text-black" aria-hidden="true"></i>
+                                <span class="font-mono text-xs font-bold text-gray-700">UCF // CODE</span>
+                            </div>
+                            <h3
+                                class="text-2xl font-black text-gray-900 mb-2 group-hover:underline decoration-yellow-400 decoration-4 underline-offset-4">
+                                Autonomous RC Launcher</h3>
+                            <p class="text-gray-700">
+                                Autonomous line-following robot coded in C with a custom projectile launching mechanism.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-6">
+                            <span class="tech-tag">C Language</span>
+                            <span class="tech-tag">Mechatronics</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 3: EXPERIENCE -->
+        <div id="tab-experience" role="tabpanel" data-tab-panel="experience" class="tab-panel hidden">
+            <section id="experience" class="py-8">
+                <h2 class="section-heading">Work History</h2>
+                <div class="relative border-l-2 border-dashed border-gray-400 ml-4 pl-6 md:pl-8 space-y-6">
+
+                    <!-- HIGHLIGHTED INTERNSHIP: AOA -->
+                    <article class="relative experience-item" data-experience-id="aoa">
+                        <button type="button"
+                            class="experience-toggle absolute flex items-center justify-center w-8 h-8 bg-yellow-400 -left-[41px] md:-left-[49px] ring-4 ring-white border-2 border-black rounded-full cursor-pointer hover:scale-110"
+                            aria-expanded="true" aria-controls="exp-details-aoa"
+                            aria-label="Toggle details for Technical Design and Production Intern">
+                            <i data-lucide="wrench" class="w-4 h-4 text-black" aria-hidden="true"></i>
+                        </button>
+                        <div role="button" tabindex="0" data-gallery-id="aoa"
+                            aria-label="Open photo gallery for Technical Design and Production Intern at AOA"
+                            class="experience-card cursor-pointer relative bg-[#FEFCE8] rounded-lg border-2 border-yellow-400 shadow-md hover:-translate-y-0.5 hover:shadow-lg hover:border-black">
+                            <div
+                                class="inline-block sm:absolute sm:-top-3 sm:right-4 mb-3 sm:mb-0 bg-black text-yellow-400 text-xs font-black px-3 py-1 rounded-full tracking-wider shadow-sm">
+                                FEATURED INTERNSHIP</div>
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <h3 class="text-2xl font-black text-gray-900">Technical Design and Production Intern
+                                </h3>
+                                <span
+                                    class="gallery-hint inline-flex items-center gap-1.5 text-xs font-mono font-bold text-gray-900 bg-white border border-black px-2.5 py-1 rounded">
+                                    <i data-lucide="images" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                    3 Photos
+                                </span>
+                            </div>
+                            <div id="exp-details-aoa" class="experience-details">
+                                <div class="experience-details-inner">
+                                    <p class="text-sm md:text-base font-bold text-gray-800 font-mono">AOA (Orlando,
+                                        Florida) <span class="text-amber-800" aria-hidden="true">//</span> June 2026 –
+                                        August 2026</p>
+                                    <ul
+                                        class="list-disc list-outside text-gray-800 mt-4 ml-5 space-y-2 leading-relaxed">
+                                        <li>Conceptualized, designed, and fabricated custom physical props of varying
+                                            complexities for the themed entertainment industry utilizing SolidWorks, FDM
+                                            3D printing, and woodworking.</li>
+                                        <li>Engineered and assembled electromechanical systems, including
+                                            custom-designed
+                                            motor pulley mechanisms and integrated lighting circuitry.</li>
+                                        <li>Programmed Raspberry Pi 4B to function as a dedicated media playback system
+                                            for automated prop integration.</li>
+                                        <li>Managed end-to-end manufacturing workflows by 3D printing custom components,
+                                            designing graphics, developing documentation, and preparing CAD files for
+                                            external machining.</li>
+                                        <li>Researched components for proposed technical systems, balancing performance,
+                                            compatibility, and budget constraints.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- UCF STUDENT UNION (CURRENT ROLE - GOLDEN) -->
+                    <article class="relative experience-item" data-experience-id="ucf-av">
+                        <button type="button"
+                            class="experience-toggle absolute flex items-center justify-center w-8 h-8 bg-yellow-400 -left-[41px] md:-left-[49px] ring-4 ring-white border-2 border-black rounded-full cursor-pointer hover:scale-110"
+                            aria-expanded="true" aria-controls="exp-details-ucf-av"
+                            aria-label="Toggle details for Senior Event Production Technician">
+                            <i data-lucide="volume-2" class="w-4 h-4 text-black" aria-hidden="true"></i>
+                        </button>
+                        <div role="button" tabindex="0" data-gallery-id="ucf-av"
+                            aria-label="Open photo gallery for Senior Event Production Technician at UCF Student Union"
+                            class="experience-card cursor-pointer relative bg-[#FEFCE8] rounded-lg border-2 border-yellow-400 shadow-md hover:-translate-y-0.5 hover:shadow-lg hover:border-black">
+                            <div
+                                class="inline-block sm:absolute sm:-top-3 sm:right-4 mb-3 sm:mb-0 bg-black text-yellow-400 text-xs font-black px-3 py-1 rounded-full tracking-wider shadow-sm">
+                                CURRENT ROLE</div>
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <h3 class="text-xl font-black text-gray-900">Senior Event Production Technician</h3>
+                                <span
+                                    class="gallery-hint inline-flex items-center gap-1.5 text-xs font-mono font-bold text-gray-900 bg-white border border-black px-2.5 py-1 rounded">
+                                    <i data-lucide="images" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                    5 Slides
+                                </span>
+                            </div>
+                            <div id="exp-details-ucf-av" class="experience-details">
+                                <div class="experience-details-inner">
+                                    <p class="text-sm md:text-base font-bold text-gray-800 font-mono">UCF Student Union
+                                        <span class="text-amber-800" aria-hidden="true">//</span> March 2024 – Present
+                                    </p>
+                                    <ul
+                                        class="list-disc list-outside text-gray-800 mt-3 ml-5 space-y-2 leading-relaxed">
+                                        <li>Operate and integrate equipment into AV systems, including Midas M32R/Yamaha
+                                            DM3 audio consoles, JVC robotic cameras, ETC Colorsource lighting, and
+                                            Roland V-160HD/V-80HD video switchers.</li>
+                                        <li>Lead a technical team of 26 student staff and spearhead the development of a
+                                            standardized training curriculum focused on equipment proficiency, signal
+                                            flow, and live troubleshooting.</li>
+                                        <li>Coordinate staff schedules based on event needs and employee availability.
+                                        </li>
+                                        <li>Translate client requirements into AV equipment plans, guide student
+                                            technicians on event layouts and system setups, and assist with hands-on
+                                            setup to support smooth event operations.</li>
+                                        <li>Diagnose and resolve audio, video, and lighting issues during live
+                                            productions, coordinating timely fixes to minimize disruptions and keep
+                                            events running smoothly.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ASME PRESIDENT (CURRENT ROLE - GOLDEN) -->
+                    <article class="relative experience-item" data-experience-id="asme-president">
+                        <button type="button"
+                            class="experience-toggle absolute flex items-center justify-center w-8 h-8 bg-yellow-400 -left-[41px] md:-left-[49px] ring-4 ring-white border-2 border-black rounded-full cursor-pointer hover:scale-110"
+                            aria-expanded="true" aria-controls="exp-details-asme-president"
+                            aria-label="Toggle details for President at ASME UCF">
+                            <i data-lucide="star" class="w-4 h-4 text-black" aria-hidden="true"></i>
+                        </button>
+                        <div role="button" tabindex="0" data-gallery-id="asme-president"
+                            aria-label="Open photo gallery for President at ASME UCF"
+                            class="experience-card cursor-pointer relative bg-[#FEFCE8] rounded-lg border-2 border-yellow-400 shadow-md hover:-translate-y-0.5 hover:shadow-lg hover:border-black">
+                            <div
+                                class="inline-block sm:absolute sm:-top-3 sm:right-4 mb-3 sm:mb-0 bg-black text-yellow-400 text-xs font-black px-3 py-1 rounded-full tracking-wider shadow-sm">
+                                CURRENT ROLE</div>
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <h3 class="text-xl font-black text-gray-900">President</h3>
+                                <span
+                                    class="gallery-hint inline-flex items-center gap-1.5 text-xs font-mono font-bold text-gray-900 bg-white border border-black px-2.5 py-1 rounded">
+                                    <i data-lucide="images" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                    4 Photos
+                                </span>
+                            </div>
+                            <div id="exp-details-asme-president" class="experience-details">
+                                <div class="experience-details-inner">
+                                    <p class="text-sm md:text-base font-bold text-gray-800 font-mono">American Society
+                                        of
+                                        Mechanical Engineers (ASME UCF) <span class="text-amber-800"
+                                            aria-hidden="true">//</span> May 2026 – Present</p>
+                                    <ul
+                                        class="list-disc list-outside text-gray-800 mt-3 ml-5 space-y-2 leading-relaxed">
+                                        <li>Direct a 17-member officer board to orchestrate technical workshops,
+                                            projects, coordinate guest speakers for general body meetings, and oversee
+                                            social media promotion and tabling to encourage attendance.</li>
+                                        <li>Manage organizational finances by overseeing project budgets, securing event
+                                            funding, and driving the budget approval processes through Student
+                                            Government.</li>
+                                        <li>Cultivate strategic partnerships with industry professionals and ASME
+                                            Nationals to coordinate large-scale events and secure external operational
+                                            budgets.</li>
+                                        <li>Lead the chapter's communication strategy by creating digital flyers and
+                                            videos to promote chapter activities, increasing social media engagement and
+                                            following by 20% over one year.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- SOCIAL MEDIA MANAGER -->
+                    <article class="relative experience-item" data-experience-id="asme-social">
+                        <button type="button"
+                            class="experience-toggle absolute flex items-center justify-center w-8 h-8 bg-white -left-[41px] md:-left-[49px] ring-4 ring-white border-2 border-black rounded-full cursor-pointer hover:scale-110 hover:bg-yellow-400"
+                            aria-expanded="true" aria-controls="exp-details-asme-social"
+                            aria-label="Toggle details for Social Media Manager">
+                            <i data-lucide="users" class="w-4 h-4 text-black" aria-hidden="true"></i>
+                        </button>
+                        <div role="button" tabindex="0" data-gallery-id="asme-social"
+                            aria-label="Open photo gallery for Social Media Manager at ASME UCF"
+                            class="experience-card cursor-pointer bg-white rounded-lg border border-gray-300 shadow-sm hover:-translate-y-0.5 hover:shadow-md hover:border-black">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <h3 class="text-xl font-black text-gray-900">Social Media Manager</h3>
+                                <span
+                                    class="gallery-hint inline-flex items-center gap-1.5 text-xs font-mono font-bold text-gray-800 bg-gray-100 border border-gray-300 px-2.5 py-1 rounded">
+                                    <i data-lucide="images" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                    4 Photos
+                                </span>
+                            </div>
+                            <div id="exp-details-asme-social" class="experience-details">
+                                <div class="experience-details-inner">
+                                    <p class="text-sm md:text-base font-bold text-gray-700 font-mono">ASME UCF <span
+                                            class="text-amber-800" aria-hidden="true">//</span> May 2025 – May 2026</p>
+                                    <ul
+                                        class="list-disc list-outside text-gray-800 mt-3 ml-5 space-y-2 leading-relaxed">
+                                        <li>Spearhead marketing and communications initiatives for the university's ASME
+                                            chapter, strategically increasing member engagement and recruitment.</li>
+                                        <li>Designed and produced promotional content, including digital flyers, videos,
+                                            and posts, utilizing graphic design and videography skills.</li>
+                                        <li>Collaborated with the committee and executive board to plan and execute club
+                                            events.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- FREELANCE TECH (NO GALLERY) -->
+                    <article class="relative experience-item" data-experience-id="everclean">
+                        <button type="button"
+                            class="experience-toggle absolute flex items-center justify-center w-8 h-8 bg-white -left-[41px] md:-left-[49px] ring-4 ring-white border-2 border-black rounded-full cursor-pointer hover:scale-110 hover:bg-yellow-400"
+                            aria-expanded="true" aria-controls="exp-details-everclean"
+                            aria-label="Toggle details for Freelance Technician and Safety Lead">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-black" aria-hidden="true"></i>
+                        </button>
+                        <div class="experience-card bg-white rounded-lg border border-gray-300 shadow-sm">
+                            <h3 class="text-xl font-black text-gray-900">Freelance Technician &amp; Safety Lead</h3>
+                            <div id="exp-details-everclean" class="experience-details">
+                                <div class="experience-details-inner">
+                                    <p class="text-sm md:text-base font-bold text-gray-700 font-mono">Everclean Windows
+                                        <span class="text-amber-800" aria-hidden="true">//</span> June 2024 – August
+                                        2024
+                                    </p>
+                                    <ul
+                                        class="list-disc list-outside text-gray-800 mt-3 ml-5 space-y-2 leading-relaxed">
+                                        <li>Oversaw and enforced workplace safety protocols, ensuring 100% compliance
+                                            with industry best practices.</li>
+                                        <li>Led the successful launch of a new pressure washing and gutter division,
+                                            strategically expanding the service offerings.</li>
+                                        <li>Developed and delivered training for team members on workflow management and
+                                            critical ladder/rooftop safety.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ACTOR (ONLY SPOTLIGHT // STAGE TAG HIGHLIGHTED) -->
+                    <article class="relative experience-item" data-experience-id="actor">
+                        <button type="button"
+                            class="experience-toggle absolute flex items-center justify-center w-8 h-8 bg-white -left-[41px] md:-left-[49px] ring-4 ring-white border-2 border-black rounded-full cursor-pointer hover:scale-110 hover:bg-yellow-400"
+                            aria-expanded="true" aria-controls="exp-details-actor"
+                            aria-label="Toggle details for Theatrical Actor">
+                            <i data-lucide="drama" class="w-4 h-4 text-black" aria-hidden="true"></i>
+                        </button>
+                        <div role="button" tabindex="0" data-gallery-id="actor"
+                            aria-label="Open photo gallery for Theatrical Actor in Little Shop of Horrors"
+                            class="experience-card cursor-pointer bg-white rounded-lg border border-gray-300 shadow-sm hover:-translate-y-0.5 hover:shadow-md hover:border-black">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <h3 class="text-xl font-black text-gray-900">Theatrical Actor (Technical Role)</h3>
+                                    <span
+                                        class="bg-amber-100 text-amber-950 border border-amber-300 text-xs font-mono font-bold px-2.5 py-0.5 rounded">SPOTLIGHT
+                                        // STAGE</span>
+                                </div>
+                                <span
+                                    class="gallery-hint inline-flex items-center gap-1.5 text-xs font-mono font-bold text-gray-800 bg-gray-100 border border-gray-300 px-2.5 py-1 rounded">
+                                    <i data-lucide="images" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                    4 Photos
+                                </span>
+                            </div>
+                            <div id="exp-details-actor" class="experience-details">
+                                <div class="experience-details-inner">
+                                    <p class="text-sm md:text-base font-bold text-gray-700 font-mono">Little Shop of
+                                        Horrors
+                                        <span class="text-amber-800" aria-hidden="true">//</span> Aug 2022 – Feb 2023
+                                    </p>
+                                    <ul
+                                        class="list-disc list-outside text-gray-800 mt-3 ml-5 space-y-2 leading-relaxed">
+                                        <li>Rapidly acquired a technical performance skillset (acting, singing, dancing)
+                                            with no prior experience to portray a principal role.</li>
+                                        <li>Demonstrated high personal discipline and commitment to master complex
+                                            performance requirements.</li>
+                                        <li>Collaborated effectively with a large cast and crew to deliver a convincing
+                                            character.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- STAGE MANAGER (NO GALLERY) -->
+                    <article class="relative experience-item" data-experience-id="stage-manager">
+                        <button type="button"
+                            class="experience-toggle absolute flex items-center justify-center w-8 h-8 bg-white -left-[41px] md:-left-[49px] ring-4 ring-white border-2 border-black rounded-full cursor-pointer hover:scale-110 hover:bg-yellow-400"
+                            aria-expanded="true" aria-controls="exp-details-stage-manager"
+                            aria-label="Toggle details for Stage Manager">
+                            <i data-lucide="theater" class="w-4 h-4 text-black" aria-hidden="true"></i>
+                        </button>
+                        <div class="experience-card bg-white rounded-lg border border-gray-300 shadow-sm">
+                            <h3 class="text-xl font-black text-gray-900">Stage Manager</h3>
+                            <div id="exp-details-stage-manager" class="experience-details">
+                                <div class="experience-details-inner">
+                                    <p class="text-sm md:text-base font-bold text-gray-700 font-mono">Studio@620 <span
+                                            class="text-amber-800" aria-hidden="true">//</span> March 2022 – July 2022
+                                    </p>
+                                    <ul
+                                        class="list-disc list-outside text-gray-800 mt-3 ml-5 space-y-2 leading-relaxed">
+                                        <li>Managed and troubleshot technical show operations, including audio and
+                                            lighting
+                                            systems.</li>
+                                        <li>Engineered and controlled dynamic lighting systems to meet specific artistic
+                                            requirements for each scene.</li>
+                                        <li>Directed a crew of 4 stagehands, applying project management principles to
+                                            coordinate time-sensitive transitions.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CO-TEACHER (NO GALLERY) -->
+                    <article class="relative experience-item" data-experience-id="co-teacher">
+                        <button type="button"
+                            class="experience-toggle absolute flex items-center justify-center w-8 h-8 bg-white -left-[41px] md:-left-[49px] ring-4 ring-white border-2 border-black rounded-full cursor-pointer hover:scale-110 hover:bg-yellow-400"
+                            aria-expanded="true" aria-controls="exp-details-co-teacher"
+                            aria-label="Toggle details for Co-Teacher">
+                            <i data-lucide="book-user" class="w-4 h-4 text-black" aria-hidden="true"></i>
+                        </button>
+                        <div class="experience-card bg-white rounded-lg border border-gray-300 shadow-sm">
+                            <h3 class="text-xl font-black text-gray-900">Co-Teacher (Aftercare &amp; Volunteer)</h3>
+                            <div id="exp-details-co-teacher" class="experience-details">
+                                <div class="experience-details-inner">
+                                    <p class="text-sm md:text-base font-bold text-gray-700 font-mono">Grace Family
+                                        Church
+                                        <span class="text-amber-800" aria-hidden="true">//</span> 2017 – 2023
+                                    </p>
+                                    <ul
+                                        class="list-disc list-outside text-gray-800 mt-3 ml-5 space-y-2 leading-relaxed">
+                                        <li>Managed and mentored groups of up to 15 elementary-aged students, ensuring
+                                            proper conduct.</li>
+                                        <li>Developed and executed instructional activities to reinforce curriculum and
+                                            assess knowledge retention.</li>
+                                        <li>Demonstrated strong leadership and communication skills by teaching concepts
+                                            to
+                                            diverse age groups.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- SOUND OP (NO GALLERY) -->
+                    <article class="relative experience-item" data-experience-id="sound-op">
+                        <button type="button"
+                            class="experience-toggle absolute flex items-center justify-center w-8 h-8 bg-white -left-[41px] md:-left-[49px] ring-4 ring-white border-2 border-black rounded-full cursor-pointer hover:scale-110 hover:bg-yellow-400"
+                            aria-expanded="true" aria-controls="exp-details-sound-op"
+                            aria-label="Toggle details for Sound Operator">
+                            <i data-lucide="audio-lines" class="w-4 h-4 text-black" aria-hidden="true"></i>
+                        </button>
+                        <div class="experience-card bg-white rounded-lg border border-gray-300 shadow-sm">
+                            <h3 class="text-xl font-black text-gray-900">Sound Operator</h3>
+                            <div id="exp-details-sound-op" class="experience-details">
+                                <div class="experience-details-inner">
+                                    <p class="text-sm md:text-base font-bold text-gray-700 font-mono">Land O' Lakes High
+                                        School <span class="text-amber-800" aria-hidden="true">//</span> Aug 2021 – May
+                                        2022
+                                    </p>
+                                    <ul
+                                        class="list-disc list-outside text-gray-800 mt-3 ml-5 space-y-2 leading-relaxed">
+                                        <li>Managed and executed complex audio cues for live theatrical performances,
+                                            controlling up to 11 individual microphones.</li>
+                                        <li>Engineered comprehensive cue sheets and coordinated with lighting and prop
+                                            departments for perfect synchronization.</li>
+                                        <li>Demonstrated extreme attention to detail under high-pressure, live-event
+                                            conditions.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <section id="awards" class="pt-14 pb-8">
+                <h2 class="section-heading">Certifications</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="bg-white border-2 border-gray-200 p-4 hover:border-black transition-colors shadow-sm">
+                        <i data-lucide="award" class="w-8 h-8 text-amber-700 mb-2" aria-hidden="true"></i>
+                        <h3 class="font-bold text-gray-900">AutoCAD</h3>
+                        <p class="text-xs text-gray-700 font-mono">Autodesk Certified</p>
+                    </div>
+                    <div class="bg-white border-2 border-gray-200 p-4 hover:border-black transition-colors shadow-sm">
+                        <i data-lucide="box" class="w-8 h-8 text-amber-700 mb-2" aria-hidden="true"></i>
+                        <h3 class="font-bold text-gray-900">Autodesk Fusion</h3>
+                        <p class="text-xs text-gray-700 font-mono">Certified User</p>
+                    </div>
+                    <div class="bg-white border-2 border-gray-200 p-4 hover:border-black transition-colors shadow-sm">
+                        <i data-lucide="hard-hat" class="w-8 h-8 text-black mb-2" aria-hidden="true"></i>
+                        <h3 class="font-bold text-gray-900">Scissor / Aerial Lift</h3>
+                        <p class="text-xs text-gray-700 font-mono">UCF EHS Certified</p>
+                    </div>
+                    <div class="bg-white border-2 border-gray-200 p-4 hover:border-black transition-colors shadow-sm">
+                        <i data-lucide="trending-up" class="w-8 h-8 text-black mb-2" aria-hidden="true"></i>
+                        <h3 class="font-bold text-gray-900">Ladder</h3>
+                        <p class="text-xs text-gray-700 font-mono">Safety Certified</p>
+                    </div>
+                    <div class="bg-white border-2 border-gray-200 p-4 hover:border-black transition-colors shadow-sm">
+                        <i data-lucide="shield" class="w-8 h-8 text-black mb-2" aria-hidden="true"></i>
+                        <h3 class="font-bold text-gray-900">Fall Protection</h3>
+                        <p class="text-xs text-gray-700 font-mono">Safety Certified</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="in-the-works" class="pt-10 pb-6">
+                <h2 class="section-heading">Status</h2>
+                <div
+                    class="bg-yellow-400 text-black rounded p-8 flex flex-col md:flex-row items-center gap-8 shadow-xl border-2 border-black">
+                    <div class="flex-shrink-0">
+                        <i data-lucide="hand" class="w-20 h-20 text-black" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-black mb-2">Active Pursuits: Myo-Projection Glove</h3>
+                        <p class="text-black font-bold text-lg leading-relaxed">
+                            Currently developing the <span
+                                class="font-black underline decoration-2 underline-offset-2">Myo-Projection Glove</span>
+                            — an active biomechanical ligament project currently in development.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 4: RESUME -->
+        <div id="tab-resume" role="tabpanel" data-tab-panel="resume" class="tab-panel hidden">
+            <section id="resume" class="py-8">
+                <h2 class="section-heading">Resume</h2>
+                <div class="max-w-4xl mx-auto text-center">
+                    <div
+                        class="bg-white p-2 mb-8 inline-block shadow-xl border border-gray-300 rotate-1 hover:rotate-0 transition-transform duration-300">
+                        <img loading="lazy"
+                            src="https://res.cloudinary.com/dffo9kuhp/image/upload/v1788737483/CalebSmithResume_page-0001_d0xqpq.jpg"
+                            alt="Preview of Caleb Smith's Resume" class="w-full max-w-lg transition-all">
+                    </div>
+                    <br>
+                    <a href="https://res.cloudinary.com/dffo9kuhp/image/upload/v1788737459/CalebSmithResume_endruw.pdf"
+                        download="Caleb_Smith_Resume.pdf" target="_blank" rel="noopener noreferrer"
+                        class="accent-bg font-bold py-3 px-10 rounded border-2 border-black transition-all duration-300 text-lg inline-flex items-center gap-2">
+                        <i data-lucide="download" class="w-5 h-5" aria-hidden="true"></i>
+                        Download PDF
                     </a>
                 </div>
-            </div>
-        </section>
-        
-        <section id="about" class="py-24 scroll-animation">
-            <h2 class="section-heading">About Me</h2>
-            <div class="grid grid-cols-1 md:grid-cols-5 gap-10">
-                <div class="md:col-span-3 text-gray-700 space-y-4 text-lg bg-white p-6 border border-gray-200 shadow-sm relative">
-                    <div class="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-yellow-500"></div>
-                    <div class="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-yellow-500"></div>
-                    
-                    <p>
-                        Hello! I'm Caleb. My journey into engineering started with a childhood fascination for how things work, which has evolved into a dedicated pursuit of building elegant and efficient mechanical systems, with specific interests in Audio-Visual systems and the themed entertainment industry.
-                    </p>
-                    <p>
-                        At UCF, I serve as the <strong>Senior Event Production Technician</strong> for the Student Union’s Audio Visual department. We manage all AV systems within the facility, ensuring both student-led and professional events function seamlessly. In this role, I have taken on the <u>highest student leadership position</u>, acting as the primary technical authority and mentor for the entire staff. My responsibilities extend beyond high-level troubleshooting to include team operations and workforce management, where I develop staff schedules to ensure comprehensive technical coverage for every event. In addition to my technical role, I serve as the President for <strong>UCF's ASME chapter</strong>. Managing these complex systems and large teams has taught me that technical expertise is most effective when paired with clear communication and a proactive approach to problem-solving.
-                    </p>
-                    <p class="font-bold text-black font-mono mt-4 text-sm uppercase tracking-wider text-gray-400">Technical Arsenal:</p>
-                    <ul class="grid grid-cols-2 gap-2 mt-2 font-medium">
-                        <li class="flex items-center"><span class="w-2 h-2 bg-yellow-400 mr-2 rounded-full"></span>SolidWorks</li>
-                        <li class="flex items-center"><span class="w-2 h-2 bg-yellow-400 mr-2 rounded-full"></span>OnShape</li>
-                        <li class="flex items-center"><span class="w-2 h-2 bg-yellow-400 mr-2 rounded-full"></span>AutoCAD</li>
-                        <li class="flex items-center"><span class="w-2 h-2 bg-yellow-400 mr-2 rounded-full"></span>Fusion 360</li>
-                        <li class="flex items-center"><span class="w-2 h-2 bg-black mr-2 rounded-full"></span>Python</li>
-                        <li class="flex items-center"><span class="w-2 h-2 bg-black mr-2 rounded-full"></span>C</li>
-                        <li class="flex items-center"><span class="w-2 h-2 bg-gray-400 mr-2 rounded-full"></span>Soldering</li>
-                        <li class="flex items-center"><span class="w-2 h-2 bg-gray-400 mr-2 rounded-full"></span>Photoshop & Graphic Design</li>
-                    </ul>
-                </div>
-                
-                <!-- Updated Image Column -->
-                <div class="md:col-span-2 flex justify-center items-center">
-                    <div class="w-80 h-80 lg:w-96 lg:h-96 relative group">
-                        <div class="absolute inset-0 bg-yellow-400 rounded-none translate-x-3 translate-y-3 border-2 border-black"></div>
-                        <img loading="lazy" src="https://res.cloudinary.com/dffo9kuhp/image/upload/v1787848199/CS_Headshot_Square_whljrx.jpg" alt="Caleb Smith" class="relative z-10 w-full h-full object-cover border-2 border-black transition-all duration-500" style="object-position: top;">
-                    </div>
-                </div>
-                
-            </div>
-        </section>
+            </section>
+        </div>
 
-        <section id="gallery" class="py-24 scroll-animation">
-            <h2 class="section-heading">Project Gallery</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="glass-effect p-8 flex flex-col justify-between cursor-pointer project-card relative overflow-hidden group" data-project-id="orange-race">
-                    <div class="absolute top-0 right-0 bg-yellow-400 text-black font-bold text-xs px-2 py-1 font-mono">01</div>
-                    <div>
-                        <div class="flex justify-between items-center mb-4">
-                            <i data-lucide="ship" class="w-10 h-10 text-black"></i>
-                            <span class="font-mono text-xs font-bold text-gray-400">UCF // ENG</span>
-                        </div>
-                        <h3 class="text-2xl font-black text-gray-900 mb-2 group-hover:text-yellow-600 transition-colors">Great Navel Orange Race</h3>
-                        <p class="text-gray-600">
-                            Custom RC boat fabrication with SolidWorks hull design and fluid analysis simulations for stability.
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap gap-2 mt-6">
-                        <span class="tech-tag">SolidWorks</span>
-                        <span class="tech-tag">Fluid Dynamics</span>
-                    </div>
-                </div>
-                <div class="glass-effect p-8 flex flex-col justify-between cursor-pointer project-card relative overflow-hidden group" data-project-id="rc-car-launcher">
-                     <div class="absolute top-0 right-0 bg-black text-white font-bold text-xs px-2 py-1 font-mono">02</div>
-                    <div>
-                         <div class="flex justify-between items-center mb-4">
-                            <i data-lucide="cpu" class="w-10 h-10 text-black"></i> 
-                            <span class="font-mono text-xs font-bold text-gray-400">UCF // CODE</span>
-                        </div>
-                        <h3 class="text-2xl font-black text-gray-900 mb-2 group-hover:text-yellow-600 transition-colors">Autonomous RC Launcher</h3> 
-                        <p class="text-gray-600">
-                            Autonomous line-following robot coded in C with a custom projectile launching mechanism.
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap gap-2 mt-6">
-                        <span class="tech-tag">C Language</span>
-                        <span class="tech-tag">Mechatronics</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="experience" class="py-24 scroll-animation">
-            <h2 class="section-heading">Work History</h2>
-            <div class="relative border-l-2 border-dashed border-gray-300 ml-4 space-y-12">
-                
-                <!-- HIGHLIGHTED INTERNSHIP -->
-                <div class="relative -ml-4 bg-yellow-50 p-6 rounded-lg border-2 border-yellow-400 shadow-md">
-                    <div class="absolute -top-3 right-4 bg-black text-yellow-400 text-xs font-black px-3 py-1 rounded-full tracking-wider shadow-sm">FEATURED INTERNSHIP</div>
-                    
-                    <span class="absolute flex items-center justify-center w-8 h-8 bg-yellow-400 -left-[21px] top-6 ring-4 ring-white border-2 border-black rounded-full">
-                        <i data-lucide="wrench" class="w-4 h-4 text-black"></i>
-                    </span>
-                    <div class="ml-4">
-                        <h3 class="text-2xl font-black text-gray-900">Technical Design and Production Intern</h3>
-                        <p class="text-md font-bold text-gray-600 font-mono mt-1">AOA (Orlando, Florida) <span class="text-yellow-500">//</span> June 2026 – August 2026</p>
-                        <ul class="list-disc list-outside text-gray-700 mt-4 ml-4 space-y-2">
-                            <li>Conceptualized, designed, and fabricated custom physical props of varying complexities for the themed entertainment industry utilizing SolidWorks, FDM 3D printing, and woodworking.</li>
-                            <li>Engineered and assembled electromechanical systems, including custom-designed motor pulley mechanisms and integrated lighting circuitry.</li>
-                            <li>Programmed Raspberry Pi 4B to function as a dedicated media playback system for automated prop integration.</li>
-                            <li>Managed end-to-end manufacturing workflows by 3D printing custom components, designing graphics, developing documentation, and preparing CAD files for external machining.</li>
-                            <li>Researched components for proposed technical systems, balancing performance, compatibility, and budget constraints.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- UCF STUDENT UNION -->
-                <div class="ml-8 relative pt-4">
-                    <span class="absolute flex items-center justify-center w-8 h-8 bg-white -left-[49px] top-4 ring-4 ring-white border-2 border-black rounded-full">
-                        <i data-lucide="volume-2" class="w-4 h-4 text-black"></i>
-                    </span>
-                    <h3 class="text-xl font-black text-gray-900">Senior Event Production Technician</h3>
-                    <p class="text-md font-bold text-gray-500 font-mono">UCF Student Union <span class="text-yellow-500">//</span> March 2024 - Present</p>
-                    <ul class="list-disc list-outside text-gray-700 mt-2 ml-4 space-y-2">
-                        <li>Operate and integrate equipment into AV systems, including Midas M32R/Yamaha DM3 audio consoles, JVC robotic cameras, ETC Colorsource lighting, and Roland V-160HD/V-80HD video switchers.</li>
-                        <li>Lead a technical team of 26 student staff and spearhead the development of a standardized training curriculum focused on equipment proficiency, signal flow, and live troubleshooting.</li>
-                        <li>Coordinate staff schedules based on event needs and employee availability.</li>
-                        <li>Translate client requirements into AV equipment plans, guide student technicians on event layouts and system setups, and assist with hands-on setup to support smooth event operations.</li>
-                        <li>Diagnose and resolve audio, video, and lighting issues during live productions, coordinating timely fixes to minimize disruptions and keep events running smoothly.</li>
-                    </ul>
-                </div>
-
-                <!-- ASME PRESIDENT -->
-                <div class="ml-8 relative">
-                    <span class="absolute flex items-center justify-center w-8 h-8 bg-white -left-[49px] top-0 ring-4 ring-white border-2 border-black rounded-full">
-                        <i data-lucide="star" class="w-4 h-4 text-black"></i>
-                    </span>
-                    <h3 class="text-xl font-black text-gray-900">President</h3>
-                    <p class="text-md font-bold text-gray-500 font-mono">American Society of Mechanical Engineers (ASME UCF) <span class="text-yellow-500">//</span> May 2026 – Present</p>
-                    <ul class="list-disc list-outside text-gray-700 mt-2 ml-4 space-y-2">
-                        <li>Direct a 17-member officer board to orchestrate technical workshops, projects, coordinate guest speakers for general body meetings, and oversee social media promotion and tabling to encourage attendance.</li>
-                        <li>Manage organizational finances by overseeing project budgets, securing event funding, and driving the budget approval processes through Student Government.</li>
-                        <li>Cultivate strategic partnerships with industry professionals and ASME Nationals to coordinate large-scale events and secure external operational budgets.</li>
-                        <li>Lead the chapter's communication strategy by creating digital flyers and videos to promote chapter activities, increasing social media engagement and following by 20% over one year.</li>
-                    </ul>
-                </div>
-
-                 <!-- SOCIAL MEDIA MANAGER -->
-                 <div class="ml-8 relative">
-                    <span class="absolute flex items-center justify-center w-8 h-8 bg-white -left-[49px] top-0 ring-4 ring-white border-2 border-black rounded-full">
-                         <i data-lucide="users" class="w-4 h-4 text-black"></i>
-                    </span>
-                    <h3 class="text-xl font-black text-gray-900">Social Media Manager</h3>
-                    <p class="text-md font-bold text-gray-500 font-mono">ASME UCF <span class="text-yellow-500">//</span> May 2025 - May 2026</p>
-                     <ul class="list-disc list-outside text-gray-700 mt-2 ml-4 space-y-2">
-                        <li>Spearhead marketing and communications initiatives for the university's ASME chapter, strategically increasing member engagement and recruitment.</li>
-                        <li>Designed and produced promotional content, including digital flyers, videos, and posts, utilizing graphic design and videography skills.</li>
-                        <li>Collaborated with the committee and executive board to plan and execute club events.</li>
-                    </ul>
-                </div>
-                
-                <!-- FREELANCE TECH -->
-                <div class="ml-8 relative">
-                    <span class="absolute flex items-center justify-center w-8 h-8 bg-white -left-[49px] top-0 ring-4 ring-white border-2 border-black rounded-full">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-black"></i>
-                    </span>
-                    <h3 class="text-xl font-black text-gray-900">Freelance Technician & Safety Lead</h3>
-                    <p class="text-md font-bold text-gray-500 font-mono">Everclean Windows <span class="text-yellow-500">//</span> June 2024 – August 2024</p>
-                    <ul class="list-disc list-outside text-gray-700 mt-2 ml-4 space-y-2">
-                        <li>Oversaw and enforced workplace safety protocols, ensuring 100% compliance with industry best practices.</li>
-                        <li>Led the successful launch of a new pressure washing and gutter division, strategically expanding the service offerings.</li>
-                        <li>Developed and delivered training for team members on workflow management and critical ladder/rooftop safety.</li>
-                    </ul>
-                </div>
-
-                <!-- ACTOR -->
-                <div class="ml-8 relative">
-                    <span class="absolute flex items-center justify-center w-8 h-8 bg-white -left-[49px] top-0 ring-4 ring-white border-2 border-black rounded-full">
-                        <i data-lucide="drama" class="w-4 h-4 text-black"></i>
-                    </span>
-                    <h3 class="text-xl font-black text-gray-900">Theatrical Actor (Technical Role)</h3>
-                    <p class="text-md font-bold text-gray-500 font-mono">Little Shop of Horrors <span class="text-yellow-500">//</span> Aug 2022 – Feb 2023</p>
-                    <ul class="list-disc list-outside text-gray-700 mt-2 ml-4 space-y-2">
-                        <li>Rapidly acquired a technical performance skillset (acting, singing, dancing) with no prior experience to portray a principal role.</li>
-                        <li>Demonstrated high personal discipline and commitment to master complex performance requirements.</li>
-                        <li>Collaborated effectively with a large cast and crew to deliver a convincing character.</li>
-                    </ul>
-                </div>
-
-                <!-- STAGE MANAGER -->
-                <div class="ml-8 relative">
-                    <span class="absolute flex items-center justify-center w-8 h-8 bg-white -left-[49px] top-0 ring-4 ring-white border-2 border-black rounded-full">
-                        <i data-lucide="theater" class="w-4 h-4 text-black"></i>
-                    </span>
-                    <h3 class="text-xl font-black text-gray-900">Stage Manager</h3>
-                    <p class="text-md font-bold text-gray-500 font-mono">Studio@620 <span class="text-yellow-500">//</span> March 2022 - July 2022</p>
-                    <ul class="list-disc list-outside text-gray-700 mt-2 ml-4 space-y-2">
-                        <li>Managed and troubleshot technical show operations, including audio and lighting systems.</li>
-                        <li>Engineered and controlled dynamic lighting systems to meet specific artistic requirements for each scene.</li>
-                        <li>Directed a crew of 4 stagehands, applying project management principles to coordinate time-sensitive transitions.</li>
-                    </ul>
-                </div>
-
-                <!-- CO-TEACHER -->
-                <div class="ml-8 relative">
-                    <span class="absolute flex items-center justify-center w-8 h-8 bg-white -left-[49px] top-0 ring-4 ring-white border-2 border-black rounded-full">
-                        <i data-lucide="book-user" class="w-4 h-4 text-black"></i>
-                    </span>
-                    <h3 class="text-xl font-black text-gray-900">Co-Teacher (Aftercare & Volunteer)</h3>
-                    <p class="text-md font-bold text-gray-500 font-mono">Grace Family Church <span class="text-yellow-500">//</span> 2017 – 2023</p>
-                    <ul class="list-disc list-outside text-gray-700 mt-2 ml-4 space-y-2">
-                        <li>Managed and mentored groups of up to 15 elementary-aged students, ensuring proper conduct.</li>
-                        <li>Developed and executed instructional activities to reinforce curriculum and assess knowledge retention.</li>
-                        <li>Demonstrated strong leadership and communication skills by teaching concepts to diverse age groups.</li>
-                    </ul>
-                </div>
-
-                <!-- SOUND OP -->
-                <div class="ml-8 relative">
-                    <span class="absolute flex items-center justify-center w-8 h-8 bg-white -left-[49px] top-0 ring-4 ring-white border-2 border-black rounded-full">
-                        <i data-lucide="audio-lines" class="w-4 h-4 text-black"></i>
-                    </span>
-                    <h3 class="text-xl font-black text-gray-900">Sound Operator</h3>
-                    <p class="text-md font-bold text-gray-500 font-mono">Land O' Lakes High School <span class="text-yellow-500">//</span> Aug 2021 – May 2022</p>
-                    <ul class="list-disc list-outside text-gray-700 mt-2 ml-4 space-y-2">
-                        <li>Managed and executed complex audio cues for live theatrical performances, controlling up to 11 individual microphones.</li>
-                        <li>Engineered comprehensive cue sheets and coordinated with lighting and prop departments for perfect synchronization.</li>
-                        <li>Demonstrated extreme attention to detail under high-pressure, live-event conditions.</li>
-                    </ul>
-                </div>
-
-            </div>
-        </section>
-
-        <section id="awards" class="py-24 scroll-animation">
-            <h2 class="section-heading">Certifications</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white border-2 border-gray-100 p-4 hover:border-yellow-400 transition-colors shadow-sm">
-                    <i data-lucide="award" class="w-8 h-8 text-yellow-500 mb-2"></i>
-                    <h3 class="font-bold text-gray-900">Autodesk Certified</h3>
-                    <p class="text-xs text-gray-500 font-mono">AutoCAD Professional</p>
-                </div>
-                 <div class="bg-white border-2 border-gray-100 p-4 hover:border-yellow-400 transition-colors shadow-sm">
-                    <i data-lucide="box" class="w-8 h-8 text-yellow-500 mb-2"></i>
-                    <h3 class="font-bold text-gray-900">Fusion 360</h3>
-                    <p class="text-xs text-gray-500 font-mono">Certified User</p>
-                </div>
-                 <div class="bg-white border-2 border-gray-100 p-4 hover:border-yellow-400 transition-colors shadow-sm">
-                    <i data-lucide="hard-hat" class="w-8 h-8 text-black mb-2"></i>
-                    <h3 class="font-bold text-gray-900">Aerial Lift</h3>
-                    <p class="text-xs text-gray-500 font-mono">UCF EHS Certified</p>
-                </div>
-                 <div class="bg-white border-2 border-gray-100 p-4 hover:border-yellow-400 transition-colors shadow-sm">
-                    <i data-lucide="shield" class="w-8 h-8 text-black mb-2"></i>
-                    <h3 class="font-bold text-gray-900">Fall Protection</h3>
-                    <p class="text-xs text-gray-500 font-mono">Ladder Safety</p>
-                </div>
-            </div>
-        </section>
-        
-        <section id="resume" class="py-24 scroll-animation">
-            <h2 class="section-heading">Resume</h2>
-            <div class="max-w-4xl mx-auto text-center">
-                <div class="bg-white p-2 mb-8 inline-block shadow-xl border border-gray-200 rotate-1 hover:rotate-0 transition-transform duration-300">
-                                          <img loading="lazy" src="https://res.cloudinary.com/dffo9kuhp/image/upload/v1788737483/CalebSmithResume_page-0001_d0xqpq.jpg" alt="Caleb Smith's Resume" class="w-full max-w-lg grayscale hover:grayscale-0 transition-all">
-                </div>
-                <br>
-                <a href="https://res.cloudinary.com/dffo9kuhp/image/upload/v1788737459/CalebSmithResume_endruw.pdf" download="Caleb_Smith_Resume.pdf" target="_blank" class="accent-bg font-bold py-3 px-10 rounded border-2 border-black hover:bg-yellow-500 transition-all duration-300 text-lg inline-flex items-center gap-2">
-                    <i data-lucide="download" class="w-5 h-5"></i>
-                    Download PDF
-                </a>
-            </div>
-        </section>
-
-        <section id="in-the-works" class="py-24 scroll-animation">
-            <h2 class="section-heading">Status</h2>
-            <div class="bg-yellow-400 text-black rounded p-8 flex flex-col md:flex-row items-center gap-8 shadow-xl border-2 border-black">
-                <div class="flex-shrink-0">
-                    <i data-lucide="scroll-text" class="w-20 h-20 text-black"></i>
-                </div>
-                <div>
-                    <h3 class="text-2xl font-black mb-2">Active Pursuits: Professional Development</h3>
-                    <p class="text-gray-800 font-bold text-lg leading-relaxed">
-                        Currently studying for <span class="font-black">CTS (Certified Technology Specialist)</span> and <span class="font-black">Q-SYS Level 1</span> certifications to further specialize in commercial AV systems integration.
-                    </p>
-                </div>
-            </div>
-        </section>
-        
     </main>
 
-    <footer id="contact" class="bg-white border-t border-gray-200 pt-16 pb-8 text-center relative z-10">
-         <div class="flex flex-col items-center justify-center space-y-2 mb-4">
-            <a href="mailto:48calebsmith@gmail.com" class="text-xl font-black text-gray-900 hover:text-yellow-600 transition-colors">48calebsmith@gmail.com</a>
-            <a href="tel:813-520-6992" class="text-lg text-gray-500 font-mono hover:text-black transition-colors">(813)-520-6992</a>
+    <footer id="contact" class="bg-white border-t border-gray-300 pt-14 pb-8 text-center relative z-10">
+        <div class="flex flex-col items-center justify-center space-y-2 mb-4">
+            <a href="mailto:48calebsmith@gmail.com"
+                class="text-xl font-black text-gray-900 hover:text-amber-800 hover:underline decoration-yellow-400 decoration-2 underline-offset-4 transition-colors">48calebsmith@gmail.com</a>
+            <a href="tel:813-520-6992"
+                class="text-lg text-gray-700 font-mono hover:text-black hover:underline transition-colors">(813)-520-6992</a>
         </div>
         <div class="flex justify-center space-x-6 mb-8">
-            <a href="https://www.linkedin.com/in/caleb-smith-11770b299/" target="_blank" rel="noopener noreferrer" class="bg-gray-100 p-3 rounded-full hover:bg-yellow-400 hover:text-black transition-all"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+            <a href="https://www.linkedin.com/in/calebsmith48/" target="_blank" rel="noopener noreferrer"
+                aria-label="Caleb Smith on LinkedIn"
+                class="inline-flex items-center justify-center w-12 h-12 bg-gray-100 border-2 border-gray-300 text-black rounded-full hover:bg-yellow-400 hover:border-black transition-all">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+            </a>
         </div>
-        <p class="text-xs font-mono text-gray-400">ENGINEERED BY CALEB SMITH © 2025</p>
+        <p class="text-xs font-mono text-gray-700">ENGINEERED BY CALEB SMITH © 2025</p>
     </footer>
 
-    <div id="project-modal" class="modal-overlay hidden">
-        <div class="modal-content w-11/12 max-w-4xl max-h-[90vh] rounded shadow-2xl overflow-y-auto p-4 md:p-8 relative">
-            <button id="modal-close-btn" class="absolute top-4 right-4 text-black hover:text-yellow-600 transition-colors z-10 bg-white rounded-full p-1 shadow" aria-label="Close Modal">
-                <i data-lucide="x" class="w-6 h-6"></i>
+    <div id="project-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div id="modal-dialog-box"
+            class="modal-content w-11/12 max-w-4xl max-h-[92vh] rounded shadow-2xl overflow-y-auto p-4 md:p-8 relative">
+            <button id="modal-close-btn" type="button"
+                class="absolute top-4 right-4 text-black hover:bg-yellow-400 transition-colors z-10 bg-white border border-gray-300 rounded-full p-1.5 shadow"
+                aria-label="Close Modal">
+                <i data-lucide="x" class="w-6 h-6" aria-hidden="true"></i>
             </button>
-            <h2 id="modal-title" class="text-3xl font-black text-gray-900 mb-4 tracking-tight">Project Title</h2>
-            <div id="modal-media-container" class="w-full h-64 md:h-96 bg-gray-100 rounded border border-gray-300 mb-6"></div>
-            <div class="text-gray-700 space-y-6">
+            <h2 id="modal-title" class="text-2xl md:text-3xl font-black text-gray-900 mb-1 tracking-tight pr-10">Project
+                Title</h2>
+            <p id="modal-subtitle" class="hidden text-sm md:text-base font-bold font-mono text-gray-700 mb-4"></p>
+            <div id="modal-media-container"
+                class="w-full h-64 md:h-96 bg-gray-100 rounded border border-gray-300 mt-3 mb-6">
+            </div>
+            <div id="modal-media-caption-wrap"
+                class="hidden mt-3 bg-amber-50 border border-gray-300 border-l-4 border-l-yellow-400 rounded px-4 py-3 flex items-start justify-between gap-4">
+                <p id="modal-media-caption" class="text-sm md:text-base text-gray-900 font-medium leading-relaxed"
+                    aria-live="polite"></p>
+                <span id="modal-slide-counter"
+                    class="shrink-0 font-mono text-xs font-bold text-gray-800 bg-white border border-gray-300 px-2 py-0.5 rounded"></span>
+            </div>
+            <div id="modal-project-details" class="text-gray-800 space-y-6">
                 <div>
-                    <h3 class="text-sm font-black text-black uppercase tracking-widest border-b-2 border-yellow-400 pb-1 mb-2 inline-block">Description</h3>
+                    <h3
+                        class="text-sm font-black text-black uppercase tracking-widest border-b-2 border-yellow-400 pb-1 mb-2 inline-block">
+                        Description</h3>
                     <p id="modal-description" class="leading-relaxed"></p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <h3 class="text-sm font-black text-black uppercase tracking-widest border-b-2 border-gray-200 pb-1 mb-2 inline-block">Challenges</h3>
-                        <p id="modal-challenges" class="text-sm"></p>
+                        <h3
+                            class="text-sm font-black text-black uppercase tracking-widest border-b-2 border-gray-300 pb-1 mb-2 inline-block">
+                            Challenges</h3>
+                        <p id="modal-challenges" class="text-sm leading-relaxed"></p>
                     </div>
-                     <div>
-                        <h3 class="text-sm font-black text-black uppercase tracking-widest border-b-2 border-gray-200 pb-1 mb-2 inline-block">Results</h3>
-                        <p id="modal-results" class="text-sm"></p>
+                    <div>
+                        <h3
+                            class="text-sm font-black text-black uppercase tracking-widest border-b-2 border-gray-300 pb-1 mb-2 inline-block">
+                            Results</h3>
+                        <p id="modal-results" class="text-sm leading-relaxed"></p>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    
+
     <script type="module">
         lucide.createIcons();
 
         // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        const mobileMenuIcon = document.getElementById('mobile-menu-icon'); 
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
 
         mobileMenuBtn.addEventListener('click', () => {
             const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
             mobileMenuIcon.setAttribute('data-lucide', isHidden ? 'menu' : 'x');
-            lucide.createIcons(); 
+            lucide.createIcons();
         });
 
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', (e) => {
-                const targetId = link.getAttribute('href');
-                if (targetId.startsWith('#')) {
-                    e.preventDefault();
-                    const targetElement = document.querySelector(targetId);
-                    if (targetElement) {
-                        targetElement.scrollIntoView({ behavior: 'smooth' });
+        // Tab Navigation Logic
+        const VALID_TABS = new Set(['about', 'projects', 'experience', 'resume']);
+        const tabPanels = document.querySelectorAll('[data-tab-panel]');
+        const tabTriggers = document.querySelectorAll('[data-tab-target]');
+
+        function normalizeTabName(raw) {
+            const cleaned = (raw || '').replace(/^#/, '').toLowerCase();
+            if (cleaned === 'gallery') return 'projects';
+            return VALID_TABS.has(cleaned) ? cleaned : 'about';
+        }
+
+        function setActiveTab(tabName, { updateHash = true, scrollTop = true } = {}) {
+            const target = normalizeTabName(tabName);
+
+            tabPanels.forEach(panel => {
+                const isActive = panel.dataset.tabPanel === target;
+                panel.classList.toggle('hidden', !isActive);
+                panel.classList.toggle('active', isActive);
+            });
+
+            tabTriggers.forEach(trigger => {
+                const isMatch = trigger.dataset.tabTarget === target;
+                if (trigger.getAttribute('role') === 'tab') {
+                    trigger.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+                    trigger.classList.toggle('active', isMatch);
+                    if (trigger.classList.contains('nav-tab')) {
+                        trigger.classList.toggle('text-black', isMatch);
+                        trigger.classList.toggle('text-gray-700', !isMatch);
+                    }
+                    if (trigger.classList.contains('mobile-nav-tab')) {
+                        trigger.classList.toggle('text-black', isMatch);
+                        trigger.classList.toggle('text-gray-700', !isMatch);
                     }
                 }
-                if (link.closest('#mobile-menu')) {
-                    mobileMenu.classList.add('hidden');
-                    mobileMenuIcon.setAttribute('data-lucide', 'menu');
-                    lucide.createIcons();
-                }
+            });
+
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                mobileMenuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            }
+
+            if (updateHash && window.location.hash !== `#${target}`) {
+                history.replaceState(null, '', `#${target}`);
+            }
+
+            if (scrollTop) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        tabTriggers.forEach(trigger => {
+            trigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                setActiveTab(trigger.dataset.tabTarget, { updateHash: true, scrollTop: true });
             });
         });
+
+        window.addEventListener('hashchange', () => {
+            setActiveTab(window.location.hash, { updateHash: false, scrollTop: true });
+        });
+
+        // Initialize active tab from URL hash (defaults to About)
+        setActiveTab(window.location.hash || 'about', { updateHash: false, scrollTop: false });
 
         // Header scroll effect
         const header = document.getElementById('header');
@@ -633,19 +1470,12 @@
             }
         });
 
-        // Scroll animations
-        const animatedElements = document.querySelectorAll('.scroll-animation');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } });
-        }, { threshold: 0.1 });
-        animatedElements.forEach(el => observer.observe(el));
-        
         // ---- Project Modal Logic (Preserved) ----
         const projectDetails = {
             'orange-race': {
                 title: "Great Navel Orange Race",
                 mediaType: 'gallery',
-                media: [ 
+                media: [
                     // Optimized video format for mobile compatibility
                     { type: 'video', url: 'https://res.cloudinary.com/dffo9kuhp/video/upload/ac_aac,vc_h264,f_mp4/v1761071617/IMG_8790_eq7bjs.mp4' },
                     { type: 'video', url: 'https://res.cloudinary.com/dffo9kuhp/video/upload/ac_aac,vc_h264,f_mp4/v1761071625/IMG_7559_qaehla.mp4' }
@@ -654,7 +1484,7 @@
                 challenges: "The main challenge was integrating a functional gyroscope for stabilization within the tight constraints of the hull design. Ensuring the electronics were properly waterproofed while allowing for RC signal reception was also a critical hurdle.",
                 results: "Our team was the first out of 275 to successfully implement a functional gyroscope during the RC testing phase of the project. This innovation contributed to our boat's excellent stability and performance, helping us place within the top 10 of all competitors."
             },
-            'rc-car-launcher': { 
+            'rc-car-launcher': {
                 title: "Autonomous RC Car Launcher",
                 mediaType: 'gallery',
                 media: [
@@ -669,39 +1499,160 @@
             }
         };
 
+        // ---- Experience Galleries ----
+        const AOA_DIORAMA_DESC = "Helped integrate a lighting and audio system into an existing war diorama, researched and specced out fitting project components, built a Raspberry Pi media player to trigger audio and lighting effects via client-operated buttons, and assisted with woodworking and painting.";
+
+        const experienceGalleries = {
+            'aoa': {
+                title: "Technical Design and Production Intern",
+                subtitle: "AOA (Orlando, Florida) // June 2026 – August 2026",
+                media: [
+                    { type: 'image', url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798649037/War1_d2jhco.jpg', caption: 'AOA war diorama photo 1', description: AOA_DIORAMA_DESC },
+                    { type: 'image', url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798649038/War2_jlv0lo.jpg', caption: 'AOA war diorama photo 2', description: AOA_DIORAMA_DESC },
+                    { type: 'image', url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798649036/War3_uekdtn.jpg', caption: 'AOA war diorama photo 3', description: AOA_DIORAMA_DESC }
+                ]
+            },
+            'ucf-av': {
+                title: "Senior Event Production Technician",
+                subtitle: "UCF Student Union // March 2024 – Present",
+                media: [
+                    {
+                        type: 'image',
+                        url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798649024/IMG_2120_bdatgm.jpg',
+                        caption: 'UCF President livestream set',
+                        description: "Designed and assembled a set for the UCF President featuring a two-camera livestream, 10 microphones, and a custom stage wash per client request."
+                    },
+                    {
+                        type: 'image',
+                        url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798649023/AV2_hqqdkj.webp',
+                        caption: 'Emergency boardroom AV setup',
+                        description: "Rapid boardroom workaround deployed before client arrival after the integrated AV system failed due to water damage."
+                    },
+                    {
+                        type: 'image',
+                        url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798649023/AV1_x7ntns.jpg',
+                        caption: 'Microphone and stagebox setup',
+                        description: "Example of a frequently used microphone and stagebox setup paired with Midas M32R and Yamaha DM3 audio consoles."
+                    },
+                    {
+                        type: 'image',
+                        url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798649022/IMG_9953_vecvzh.jpg',
+                        caption: 'Integrated 5-camera AV control setup',
+                        description: "Frequently used integrated system utilizing 5 cameras, a PC, 50 microphones, a Roland video switcher, and a Crestron control system."
+                    },
+                    {
+                        type: 'compare',
+                        beforeUrl: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798647863/IMG_1004_aqj9px.jpg',
+                        afterUrl: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798647863/IMG_1005_cdqphq.jpg',
+                        beforeAlt: 'UCF Student Union AV setup before',
+                        afterAlt: 'UCF Student Union AV setup after',
+                        description: "Before and after view of a room setup prepared for show-readiness."
+                    }
+                ]
+            },
+            'asme-president': {
+                title: "President",
+                subtitle: "American Society of Mechanical Engineers (ASME UCF) // May 2026 – Present",
+                media: [
+                    { type: 'image', url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798647828/IMG_1620_jqzyut.jpg', caption: 'Newly elected ASME officer board', description: "Newly elected ASME officer board." },
+                    { type: 'image', url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798647752/IMG_7969_neptci.jpg', caption: 'ASME General Body Meeting', description: "General Body Meeting." },
+                    { type: 'image', url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798647831/IMG_1185_tngebo.jpg', caption: 'Themed Entertainment Panel', description: "Themed Entertainment Panel." },
+                    { type: 'image', url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798647752/IMG_7989_lnbxqt.jpg', caption: 'ASME General Body Meeting', description: "General Body Meeting." }
+                ]
+            },
+            'asme-social': {
+                title: "Social Media Manager",
+                subtitle: "ASME UCF // May 2025 – May 2026",
+                media: [
+                    { type: 'image', url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798646676/Graduation_d5qwa7.png', caption: 'ASME UCF graduation graphic' },
+                    { type: 'image', url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798646676/gbm_2_rhal83.png', caption: 'ASME UCF GBM 2 flyer' },
+                    { type: 'image', url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798646675/Casino_Night_Flyer_rofgmt.png', caption: 'ASME UCF Casino Night flyer' },
+                    { type: 'image', url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798646675/Movies_and_Cocoa_Social_u1nn0m.png', caption: 'ASME UCF Movies and Cocoa Social flyer' }
+                ]
+            },
+            'actor': {
+                title: "Theatrical Actor (Technical Role)",
+                subtitle: "Little Shop of Horrors // Aug 2022 – Feb 2023",
+                media: [
+                    { type: 'image', url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798646992/fullsizeoutput_c459_Original_yglmiy.jpg', caption: 'Playing Mr. Mushnik in Little Shop of Horrors', description: "Played Mr. Mushnik in Little Shop of Horrors." },
+                    { type: 'image', url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798646991/IMG_0516_Original_yisciw.jpg', caption: 'Little Shop of Horrors photo 2' },
+                    { type: 'image', url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798646990/IMG_1040_Original_bym4ed.jpg', caption: 'Little Shop of Horrors photo 3' },
+                    { type: 'image', url: 'https://res.cloudinary.com/dffo9kuhp/image/upload/f_auto,q_auto,w_1600,c_limit/v1798646991/20230118_185730_Original_w6tfib.jpg', caption: 'Little Shop of Horrors photo 4' }
+                ]
+            }
+        };
+
         const projectModal = document.getElementById('project-modal');
+        const modalDialogBox = document.getElementById('modal-dialog-box');
         const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalSubtitle = document.getElementById('modal-subtitle');
+        const modalMediaCaptionWrap = document.getElementById('modal-media-caption-wrap');
+        const modalMediaCaption = document.getElementById('modal-media-caption');
+        const modalSlideCounter = document.getElementById('modal-slide-counter');
+        const modalProjectDetails = document.getElementById('modal-project-details');
         const projectCards = document.querySelectorAll('.project-card');
+        const experienceCards = document.querySelectorAll('[data-gallery-id]');
+        const experienceToggles = document.querySelectorAll('.experience-toggle');
         const mediaContainer = document.getElementById('modal-media-container');
 
         // --- Media Slider Logic ---
         let currentSlideIndex = 0;
+        let currentMediaCount = 0;
+        let activeMediaItems = [];
+        let activeShowCaptions = false;
         let sliderTrack = null;
         let dots = [];
+        let lastFocusedTrigger = null;
+
+        function updateSlideCaption(index) {
+            if (!activeShowCaptions) {
+                modalMediaCaptionWrap.classList.add('hidden');
+                modalMediaCaption.textContent = '';
+                modalSlideCounter.textContent = '';
+                return;
+            }
+            const item = activeMediaItems[index];
+            if (item && item.description) {
+                modalMediaCaption.textContent = item.description;
+                modalSlideCounter.textContent = `${index + 1} / ${activeMediaItems.length}`;
+                modalMediaCaptionWrap.classList.remove('hidden');
+            } else {
+                modalMediaCaptionWrap.classList.add('hidden');
+                modalMediaCaption.textContent = '';
+                modalSlideCounter.textContent = '';
+            }
+        }
 
         function showSlide(index, mediaCount) {
-            if (!sliderTrack) return;
-            currentSlideIndex = (index + mediaCount) % mediaCount; 
+            if (!sliderTrack || !mediaCount) return;
+            currentSlideIndex = (index + mediaCount) % mediaCount;
             // FIX: Use pixels based on container width to prevent multi-item skipping
             const slideWidth = sliderTrack.parentElement.clientWidth;
             sliderTrack.style.transform = `translateX(-${currentSlideIndex * slideWidth}px)`;
-            
+
             dots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === currentSlideIndex);
+                const active = i === currentSlideIndex;
+                dot.classList.toggle('active', active);
+                dot.setAttribute('aria-current', active ? 'true' : 'false');
             });
+
+            updateSlideCaption(currentSlideIndex);
         }
-        
+
         // Handle window resize to adjust slide position
         window.addEventListener('resize', () => {
             if (sliderTrack && sliderTrack.children.length > 0) {
-                 const slideWidth = sliderTrack.parentElement.clientWidth;
-                 sliderTrack.style.transform = `translateX(-${currentSlideIndex * slideWidth}px)`;
+                const slideWidth = sliderTrack.parentElement.clientWidth;
+                sliderTrack.style.transform = `translateX(-${currentSlideIndex * slideWidth}px)`;
             }
         });
-        
-        function createMediaSlider(container, mediaItems) {
-            container.innerHTML = ''; 
+
+        function createMediaSlider(container, mediaItems, { showCaptions = false } = {}) {
+            container.innerHTML = '';
             currentSlideIndex = 0;
+            currentMediaCount = mediaItems.length;
+            activeMediaItems = mediaItems;
+            activeShowCaptions = showCaptions;
             dots = [];
 
             const sliderContainer = document.createElement('div');
@@ -724,18 +1675,85 @@
                     video.controls = true;
                     video.playsInline = true;
                     video.loop = true;
-                    video.muted = true; 
+                    video.muted = true;
                     slide.appendChild(video);
                 } else if (item.type === 'image') {
                     const img = document.createElement('img');
                     img.src = item.url;
-                    img.alt = "Project media";
+                    img.alt = item.caption || `Gallery media ${index + 1}`;
                     slide.appendChild(img);
+                } else if (item.type === 'compare') {
+                    const stage = document.createElement('div');
+                    stage.className = 'compare-stage';
+
+                    const frame = document.createElement('div');
+                    frame.className = 'compare-frame';
+
+                    const afterImg = document.createElement('img');
+                    afterImg.src = item.afterUrl;
+                    afterImg.alt = item.afterAlt || 'After';
+                    afterImg.draggable = false;
+
+                    const beforeImg = document.createElement('img');
+                    beforeImg.src = item.beforeUrl;
+                    beforeImg.alt = item.beforeAlt || 'Before';
+                    beforeImg.className = 'compare-before';
+                    beforeImg.draggable = false;
+
+                    const divider = document.createElement('div');
+                    divider.className = 'compare-divider';
+                    divider.setAttribute('aria-hidden', 'true');
+
+                    const handle = document.createElement('div');
+                    handle.className = 'compare-handle';
+                    handle.setAttribute('aria-hidden', 'true');
+                    handle.innerHTML = '<i data-lucide="chevrons-left-right" class="w-5 h-5" aria-hidden="true"></i>';
+
+                    const beforeLabel = document.createElement('span');
+                    beforeLabel.className = 'compare-label before';
+                    beforeLabel.textContent = 'Before';
+
+                    const afterLabel = document.createElement('span');
+                    afterLabel.className = 'compare-label after';
+                    afterLabel.textContent = 'After';
+
+                    const range = document.createElement('input');
+                    range.type = 'range';
+                    range.min = '0';
+                    range.max = '100';
+                    range.value = '50';
+                    range.step = '0.5';
+                    range.className = 'compare-range';
+                    range.setAttribute('aria-label', 'Drag slider to compare before and after');
+
+                    const applyPosition = (val) => {
+                        const pct = Math.max(0, Math.min(100, Number(val)));
+                        beforeImg.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+                        divider.style.left = `${pct}%`;
+                        handle.style.left = `${pct}%`;
+                    };
+
+                    range.addEventListener('input', (e) => {
+                        e.stopPropagation();
+                        applyPosition(e.target.value);
+                    });
+
+                    frame.appendChild(afterImg);
+                    frame.appendChild(beforeImg);
+                    frame.appendChild(beforeLabel);
+                    frame.appendChild(afterLabel);
+                    frame.appendChild(divider);
+                    frame.appendChild(handle);
+                    frame.appendChild(range);
+                    stage.appendChild(frame);
+                    slide.appendChild(stage);
                 }
                 sliderTrack.appendChild(slide);
 
-                const dot = document.createElement('div');
+                const dot = document.createElement('button');
+                dot.type = 'button';
                 dot.className = 'slider-dot';
+                dot.setAttribute('aria-label', `View slide ${index + 1} of ${mediaItems.length}`);
                 dot.addEventListener('click', () => showSlide(index, mediaItems.length));
                 dotsContainer.appendChild(dot);
                 dots.push(dot);
@@ -745,16 +1763,20 @@
 
             if (mediaItems.length > 1) {
                 const prevBtn = document.createElement('button');
+                prevBtn.type = 'button';
                 prevBtn.className = 'slider-btn prev';
-                prevBtn.innerHTML = '<i data-lucide="chevron-left" class="w-6 h-6"></i>';
+                prevBtn.setAttribute('aria-label', 'Previous slide');
+                prevBtn.innerHTML = '<i data-lucide="chevron-left" class="w-6 h-6" aria-hidden="true"></i>';
                 prevBtn.addEventListener('click', () => {
                     showSlide(currentSlideIndex - 1, mediaItems.length);
                 });
                 sliderContainer.appendChild(prevBtn);
 
                 const nextBtn = document.createElement('button');
+                nextBtn.type = 'button';
                 nextBtn.className = 'slider-btn next';
-                nextBtn.innerHTML = '<i data-lucide="chevron-right" class="w-6 h-6"></i>';
+                nextBtn.setAttribute('aria-label', 'Next slide');
+                nextBtn.innerHTML = '<i data-lucide="chevron-right" class="w-6 h-6" aria-hidden="true"></i>';
                 nextBtn.addEventListener('click', () => {
                     showSlide(currentSlideIndex + 1, mediaItems.length);
                 });
@@ -762,48 +1784,174 @@
 
                 sliderContainer.appendChild(dotsContainer);
                 dots[0].classList.add('active');
+                dots[0].setAttribute('aria-current', 'true');
             }
             container.appendChild(sliderContainer);
-            lucide.createIcons(); 
+            updateSlideCaption(0);
+            lucide.createIcons();
         }
-        
-        function openModal(projectId) {
+
+        function renderEmptyExperienceGallery(container, galleryKey) {
+            currentMediaCount = 0;
+            sliderTrack = null;
+            dots = [];
+            container.innerHTML = `
+                <div class="w-full h-full bg-gray-900 text-white rounded-lg flex flex-col items-center justify-center p-8 text-center">
+                    <div class="w-16 h-16 rounded-full bg-yellow-400 text-black flex items-center justify-center mb-4 border-2 border-white">
+                        <i data-lucide="images" class="w-8 h-8" aria-hidden="true"></i>
+                    </div>
+                    <p class="text-xl font-black tracking-tight mb-2">Photo Gallery Ready</p>
+                    <p class="text-sm text-gray-200 max-w-md leading-relaxed">
+                        No photos added yet for this role. Add image entries to
+                        <code class="bg-black text-yellow-400 px-2 py-0.5 rounded font-mono text-xs">experienceGalleries['${galleryKey}'].media</code>
+                        to display them here.
+                    </p>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function showModalOverlay(triggerEl = null) {
+            lastFocusedTrigger = triggerEl || document.activeElement;
+            projectModal.classList.remove('hidden');
+            setTimeout(() => {
+                projectModal.classList.add('visible');
+                modalCloseBtn.focus();
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openProjectModal(projectId, triggerEl = null) {
             const details = projectDetails[projectId];
             if (!details) return;
+
+            modalDialogBox.classList.remove('gallery-focus');
+            modalDialogBox.classList.add('max-w-4xl', 'p-4', 'md:p-8');
+            modalSubtitle.classList.add('hidden');
+            modalSubtitle.textContent = '';
+            activeMediaItems = [];
+            activeShowCaptions = false;
+            updateSlideCaption(0);
+            modalProjectDetails.classList.remove('hidden');
+            mediaContainer.className = 'w-full h-64 md:h-96 bg-gray-100 rounded border border-gray-300 mt-3 mb-6';
 
             document.getElementById('modal-title').textContent = details.title;
             document.getElementById('modal-description').textContent = details.description;
             document.getElementById('modal-challenges').textContent = details.challenges;
             document.getElementById('modal-results').textContent = details.results;
-            mediaContainer.innerHTML = ''; 
+            mediaContainer.innerHTML = '';
+
             if (details.mediaType === 'gallery') {
-                createMediaSlider(mediaContainer, details.media);
+                createMediaSlider(mediaContainer, details.media, { showCaptions: false });
             } else if (details.mediaType === 'image') {
+                currentMediaCount = 1;
                 const img = document.createElement('img');
                 img.src = details.mediaUrl;
                 img.alt = details.title;
                 img.className = 'w-full h-full object-cover rounded-lg';
                 mediaContainer.appendChild(img);
             }
-            projectModal.classList.remove('hidden');
-            setTimeout(() => projectModal.classList.add('visible'), 10); 
-            document.body.style.overflow = 'hidden'; 
+            showModalOverlay(triggerEl);
+        }
+
+        function openExperienceGallery(galleryId, triggerEl = null) {
+            const gallery = experienceGalleries[galleryId];
+            if (!gallery) return;
+
+            modalDialogBox.classList.add('gallery-focus');
+            modalDialogBox.classList.remove('max-w-4xl', 'p-4', 'md:p-8');
+            document.getElementById('modal-title').textContent = gallery.title;
+            modalSubtitle.textContent = gallery.subtitle;
+            modalSubtitle.classList.remove('hidden');
+            modalProjectDetails.classList.add('hidden');
+            mediaContainer.className = 'w-full h-[54vh] md:h-[64vh] bg-black rounded-lg border-2 border-black mt-2';
+
+            if (gallery.media && gallery.media.length > 0) {
+                createMediaSlider(mediaContainer, gallery.media, { showCaptions: true });
+            } else {
+                activeMediaItems = [];
+                activeShowCaptions = false;
+                updateSlideCaption(0);
+                renderEmptyExperienceGallery(mediaContainer, galleryId);
+            }
+            showModalOverlay(triggerEl);
         }
 
         function closeModal() {
             projectModal.classList.remove('visible');
             mediaContainer.innerHTML = '';
-            sliderTrack = null; 
+            sliderTrack = null;
             dots = [];
+            currentMediaCount = 0;
+            activeMediaItems = [];
+            activeShowCaptions = false;
+            updateSlideCaption(0);
             setTimeout(() => {
                 projectModal.classList.add('hidden');
-                document.body.style.overflow = 'auto'; 
+                modalDialogBox.classList.remove('gallery-focus');
+                document.body.style.overflow = 'auto';
+                if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+                    lastFocusedTrigger.focus();
+                }
             }, 300);
         }
 
-        projectCards.forEach(card => card.addEventListener('click', () => openModal(card.dataset.projectId)));
+        // Collapse / Expand Experience Role via Timeline Icon
+        experienceToggles.forEach(toggleBtn => {
+            toggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const item = toggleBtn.closest('.experience-item');
+                const details = item ? item.querySelector('.experience-details') : null;
+                const galleryHint = item ? item.querySelector('.gallery-hint') : null;
+                if (!item || !details) return;
+
+                const isCurrentlyExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+                const nextExpanded = !isCurrentlyExpanded;
+
+                toggleBtn.setAttribute('aria-expanded', nextExpanded ? 'true' : 'false');
+                item.classList.toggle('is-collapsed', !nextExpanded);
+                details.inert = !nextExpanded;
+                if (galleryHint) {
+                    galleryHint.setAttribute('aria-hidden', nextExpanded ? 'false' : 'true');
+                }
+            });
+        });
+
+        projectCards.forEach(card => {
+            card.addEventListener('click', () => openProjectModal(card.dataset.projectId, card));
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openProjectModal(card.dataset.projectId, card);
+                }
+            });
+        });
+
+        experienceCards.forEach(card => {
+            card.addEventListener('click', () => openExperienceGallery(card.dataset.galleryId, card));
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openExperienceGallery(card.dataset.galleryId, card);
+                }
+            });
+        });
+
         modalCloseBtn.addEventListener('click', closeModal);
         projectModal.addEventListener('click', (e) => { if (e.target === projectModal) closeModal(); });
+        document.addEventListener('keydown', (e) => {
+            if (projectModal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') {
+                closeModal();
+            } else if (e.target && e.target.classList && e.target.classList.contains('compare-range')) {
+                return;
+            } else if (e.key === 'ArrowLeft' && currentMediaCount > 1) {
+                showSlide(currentSlideIndex - 1, currentMediaCount);
+            } else if (e.key === 'ArrowRight' && currentMediaCount > 1) {
+                showSlide(currentSlideIndex + 1, currentMediaCount);
+            }
+        });
     </script>
 </body>
+
 </html>
